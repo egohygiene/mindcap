@@ -78,29 +78,35 @@ def package(
         physical = "synthetic-physical-" + str(index)
         unit_id = "response-" + str(index)
         profile_dir = tmp_path / "synthetic-profile" / str(index)
-        metadata.append({
-            "channel": "stable",
-            "user_data_dir": str(profile_dir.parent),
-            "profile_dir": str(profile_dir),
-            "profile_directory_name": "Synthetic " + str(index),
-            "profile_id": physical,
-            "profile_name": "Synthetic display label",
-            "bookmarks_path": str(profile_dir / "Bookmarks"),
-            "selected_unit_id": unit_id,
-            "selected_source": "primary",
-            "warnings": list(warnings),
-        })
+        metadata.append(
+            {
+                "channel": "stable",
+                "user_data_dir": str(profile_dir.parent),
+                "profile_dir": str(profile_dir),
+                "profile_directory_name": "Synthetic " + str(index),
+                "profile_id": physical,
+                "profile_name": "Synthetic display label",
+                "bookmarks_path": str(profile_dir / "Bookmarks"),
+                "selected_unit_id": unit_id,
+                "selected_source": "primary",
+                "warnings": list(warnings),
+            }
+        )
         identities[physical] = "logical-profile-" + str(index)
-        raw = canonical_json_bytes({
-            "version": 1,
-            "roots": {"bookmark_bar": {"children": nodes}},
-        })
-        units.append(RawResponseUnit(
-            unit_id=unit_id,
-            sequence=index,
-            media_type="application/json",
-            body=raw,
-        ))
+        raw = canonical_json_bytes(
+            {
+                "version": 1,
+                "roots": {"bookmark_bar": {"children": nodes}},
+            }
+        )
+        units.append(
+            RawResponseUnit(
+                unit_id=unit_id,
+                sequence=index,
+                media_type="application/json",
+                body=raw,
+            )
+        )
     envelope = CaptureEnvelope(
         provider="chrome-bookmarks",
         source_type="bookmark-collection",
@@ -198,20 +204,28 @@ def test_no_change_is_deterministic_and_cursor_is_portable(tmp_path, capsys):
 
 def test_all_changes_and_folder_evidence_remain_distinct(tmp_path):
     old = [
-        folder("10", "Old folder", [
-            bookmark("1", "Old title"),
-            bookmark("2", url="chrome://version"),
-            bookmark("3"),
-            bookmark("4"),
-        ]),
+        folder(
+            "10",
+            "Old folder",
+            [
+                bookmark("1", "Old title"),
+                bookmark("2", url="chrome://version"),
+                bookmark("3"),
+                bookmark("4"),
+            ],
+        ),
         folder("20", "Destination", []),
         bookmark("5"),
     ]
     new = [
-        folder("10", "Renamed folder", [
-            bookmark("1", "New title"),
-            bookmark("2", url="data:text/plain,synthetic"),
-        ]),
+        folder(
+            "10",
+            "Renamed folder",
+            [
+                bookmark("1", "New title"),
+                bookmark("2", url="data:text/plain,synthetic"),
+            ],
+        ),
         folder("20", "Destination", [bookmark("3")]),
         bookmark("5"),
         bookmark("6", url="file:///synthetic/source"),
@@ -223,8 +237,13 @@ def test_all_changes_and_folder_evidence_remain_distinct(tmp_path):
     )
     reasons = [reason for change in delta.changes for reason in change.reasons]
     for reason in (
-        "added", "removed", "moved", "title_changed",
-        "folder_renamed", "url_changed", "unchanged",
+        "added",
+        "removed",
+        "moved",
+        "title_changed",
+        "folder_renamed",
+        "url_changed",
+        "unchanged",
     ):
         assert reason in reasons
     assert delta.status == "complete"
@@ -270,9 +289,7 @@ def test_fallback_collisions_are_explicit_and_never_advance_cursor(tmp_path, dat
 
 def test_fallback_created_identity_is_stable_but_explicit(tmp_path):
     prior, identities = package(tmp_path / "prior", [bookmark(None)])
-    current, _ = package(
-        tmp_path / "current", [bookmark(None, "Changed title")], day=1
-    )
+    current, _ = package(tmp_path / "current", [bookmark(None, "Changed title")], day=1)
     delta = compare_bookmark_bundles(
         current, profile_identities=identities, prior=prior
     )
@@ -284,12 +301,15 @@ def test_fallback_created_identity_is_stable_but_explicit(tmp_path):
 @pytest.mark.parametrize("partial_side", ["current", "prior"])
 def test_partial_capture_never_emits_removals_or_advances(tmp_path, partial_side):
     prior, identities = package(
-        tmp_path / "prior", [bookmark("1")],
+        tmp_path / "prior",
+        [bookmark("1")],
         warnings=("Synthetic unavailable record",) if partial_side == "prior" else (),
     )
     cursor = compare_bookmark_bundles(prior, profile_identities=identities).cursor
     current, _ = package(
-        tmp_path / "current", [], day=1,
+        tmp_path / "current",
+        [],
+        day=1,
         warnings=("Synthetic unavailable record",) if partial_side == "current" else (),
     )
     delta = compare_bookmark_bundles(
@@ -305,11 +325,15 @@ def test_missing_profile_is_unavailable_evidence_and_retains_cursor(tmp_path):
     cursor = compare_bookmark_bundles(prior, profile_identities=identities).cursor
     current, current_ids = package(tmp_path / "current", [], day=1)
     delta = compare_bookmark_bundles(
-        current, profile_identities=current_ids, prior=prior,
-        prior_profile_identities=identities, cursor=cursor,
+        current,
+        profile_identities=current_ids,
+        prior=prior,
+        prior_profile_identities=identities,
+        cursor=cursor,
     )
     assert delta.status == "partial" and delta.changes == ()
     assert delta.cursor == cursor
+    assert len(delta.unavailable_profiles) == 1
     assert len(delta.prior.profiles) == 2 and len(delta.current.profiles) == 1
     assert "INCREMENTAL_PROFILE_UNAVAILABLE" in delta.diagnostics
 
@@ -318,7 +342,9 @@ def test_lineage_missing_prior_cursor_mismatch_and_explicit_rebaseline(tmp_path)
     prior, identities = package(tmp_path / "prior", [bookmark("1")])
     cursor = compare_bookmark_bundles(prior, profile_identities=identities).cursor
     current, _ = package(
-        tmp_path / "current", [bookmark("1")], day=1,
+        tmp_path / "current",
+        [bookmark("1")],
+        day=1,
         previous=sha256_bytes(prior),
     )
     with pytest.raises(ValueError, match="INCREMENTAL_PRIOR_MISSING"):
@@ -334,9 +360,7 @@ def test_lineage_missing_prior_cursor_mismatch_and_explicit_rebaseline(tmp_path)
         current, profile_identities=identities, prior=prior, cursor=cursor
     )
     assert delta.status == "complete" and delta.cursor.sequence == 2
-    reset = compare_bookmark_bundles(
-        current, profile_identities=identities, reset=True
-    )
+    reset = compare_bookmark_bundles(current, profile_identities=identities, reset=True)
     assert reset.status == "reset" and reset.prior is None and reset.changes == ()
     assert reset.cursor.sequence == 1
     assert reset.cursor.epoch == sha256_bytes(current)
@@ -344,9 +368,7 @@ def test_lineage_missing_prior_cursor_mismatch_and_explicit_rebaseline(tmp_path)
         compare_bookmark_bundles(
             current, profile_identities=identities, prior=prior, reset=True
         )
-    bad_lineage, _ = package(
-        tmp_path / "bad-lineage", [], day=1, previous="b" * 64
-    )
+    bad_lineage, _ = package(tmp_path / "bad-lineage", [], day=1, previous="b" * 64)
     with pytest.raises(ValueError, match="INCREMENTAL_LINEAGE"):
         compare_bookmark_bundles(
             bad_lineage, profile_identities=identities, prior=prior
@@ -367,7 +389,9 @@ def test_wrong_source_reverse_order_and_mapping_have_actionable_errors(tmp_path)
         compare_bookmark_bundles(prior, profile_identities={})
     with pytest.raises(ValueError, match="INCREMENTAL_PROFILE"):
         compare_bookmark_bundles(
-            later, profile_identities=identities, prior=prior,
+            later,
+            profile_identities=identities,
+            prior=prior,
             prior_profile_identities={},
         )
 
@@ -390,10 +414,29 @@ def test_corruption_versions_and_errors_do_not_reveal_private_values(tmp_path):
     document = json.loads(files["capture/normalized/bookmarks.json"])
     document["schema"] = "mindcap.chrome-bookmarks.normalized/v999"
     unsupported = rewrite(
-        content, "capture/normalized/bookmarks.json",
-        canonical_json_bytes(document), seal=True,
+        content,
+        "capture/normalized/bookmarks.json",
+        canonical_json_bytes(document),
+        seal=True,
     )
     with pytest.raises(ValueError, match="INCREMENTAL_VERSION"):
         compare_bookmark_bundles(unsupported, profile_identities=identities)
     with pytest.raises(ValueError, match="INCREMENTAL_CORRUPT"):
         compare_bookmark_bundles(b"invalid ZIP", profile_identities=identities)
+
+
+def test_provider_node_identity_and_exhausted_cursor(tmp_path):
+    nodes = [bookmark("1", guid=None)]
+    prior, identities = package(tmp_path / "prior", nodes)
+    baseline = compare_bookmark_bundles(prior, profile_identities=identities)
+    current, _ = package(tmp_path / "current", nodes, day=1)
+    delta = compare_bookmark_bundles(
+        current, profile_identities=identities, prior=prior
+    )
+    assert delta.changes[0].identity_basis == "provider-node"
+    assert delta.changes[0].reasons == ("unchanged",)
+    exhausted = baseline.cursor.model_copy(update={"sequence": 2**63 - 1})
+    with pytest.raises(ValueError, match="INCREMENTAL_CURSOR"):
+        compare_bookmark_bundles(
+            current, profile_identities=identities, prior=prior, cursor=exhausted
+        )

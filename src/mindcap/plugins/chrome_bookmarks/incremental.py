@@ -7,7 +7,7 @@ import re
 import stat
 from dataclasses import dataclass
 from io import BytesIO
-from typing import Any, Literal
+from typing import Any, Final, Literal
 from zipfile import ZIP_STORED, BadZipFile, ZipFile
 
 from pydantic import AwareDatetime, Field, ValidationError
@@ -26,7 +26,7 @@ from mindcap.contracts.source_bundle import (
 from mindcap.core.hashing import canonical_json_bytes, sha256_bytes
 
 NORMALIZED = "capture/normalized/bookmarks.json"
-NORMALIZED_SCHEMA = "mindcap.chrome-bookmarks.normalized/v0.1"
+NORMALIZED_SCHEMA: Final = "mindcap.chrome-bookmarks.normalized/v0.1"
 Basis = Literal[
     "provider-guid", "provider-node", "fallback-created", "fallback-content"
 ]
@@ -240,10 +240,11 @@ def _snapshot(content: bytes, identities: dict[str, str]) -> _Snapshot:
         records: dict[str, list[_Record]] = {}
         diagnostics = set()
         count = 0
-        for field, kind in (
+        record_fields: tuple[tuple[str, Literal["bookmark", "folder"]], ...] = (
             ("bookmark_records", "bookmark"),
             ("folder_records", "folder"),
-        ):
+        )
+        for field, kind in record_fields:
             rows = document[field]
             if not isinstance(rows, list):
                 raise ValueError("INCREMENTAL_CORRUPT: invalid normalized record list")
@@ -264,8 +265,7 @@ def _snapshot(content: bytes, identities: dict[str, str]) -> _Snapshot:
                     or record["position"] < 0
                     or (kind == "bookmark" and not isinstance(record.get("url"), str))
                     or any(
-                        record.get(key) is not None
-                        and not isinstance(record[key], str)
+                        record.get(key) is not None and not isinstance(record[key], str)
                         for key in ("source_guid", "source_node_id")
                     )
                 ):
@@ -273,8 +273,12 @@ def _snapshot(content: bytes, identities: dict[str, str]) -> _Snapshot:
                 stable = {
                     key: value
                     for key, value in record.items()
-                    if key not in {
-                        "captured_at", "profile_id", "profile_name", "profile_directory"
+                    if key
+                    not in {
+                        "captured_at",
+                        "profile_id",
+                        "profile_name",
+                        "profile_directory",
                     }
                 }
                 stable["profile_id"] = logical
@@ -288,14 +292,18 @@ def _snapshot(content: bytes, identities: dict[str, str]) -> _Snapshot:
                 else:
                     basis = "fallback-content"
                     provider_id = [
-                        record["root_kind"], record["folder_path"],
-                        record["title"], record.get("url"),
+                        record["root_kind"],
+                        record["folder_path"],
+                        record["title"],
+                        record.get("url"),
                     ]
                 if basis.startswith("fallback"):
                     diagnostics.add("INCREMENTAL_FALLBACK_IDENTITY")
-                identity = sha256_bytes(canonical_json_bytes([
-                    manifest.source_id, channel, logical, kind, basis, provider_id
-                ]))
+                identity = sha256_bytes(
+                    canonical_json_bytes(
+                        [manifest.source_id, channel, logical, kind, basis, provider_id]
+                    )
+                )
                 evidence = RecordEvidence(
                     record_type=kind,
                     locator=NORMALIZED + "#/" + field + "/" + str(index),
@@ -305,13 +313,19 @@ def _snapshot(content: bytes, identities: dict[str, str]) -> _Snapshot:
                     _Record(basis, stable, evidence)
                 )
         ordered_coverage = tuple(sorted(coverage, key=lambda item: item.identity))
-        identity_sha256 = sha256_bytes(canonical_json_bytes([
-            [item.identity, item.channel] for item in ordered_coverage
-        ]))
-        content_sha256 = sha256_bytes(canonical_json_bytes([
-            [identity, sorted(item.evidence.sha256 for item in group)]
-            for identity, group in sorted(records.items())
-        ]))
+        identity_sha256 = sha256_bytes(
+            canonical_json_bytes(
+                [[item.identity, item.channel] for item in ordered_coverage]
+            )
+        )
+        content_sha256 = sha256_bytes(
+            canonical_json_bytes(
+                [
+                    [identity, sorted(item.evidence.sha256 for item in group)]
+                    for identity, group in sorted(records.items())
+                ]
+            )
+        )
         partial = (
             manifest.status == "partial"
             or bool(document.get("warnings"))
@@ -330,7 +344,9 @@ def _snapshot(content: bytes, identities: dict[str, str]) -> _Snapshot:
             profiles=ordered_coverage,
         )
         return _Snapshot(
-            binding, manifest.previous_bundle_sha256, records,
+            binding,
+            manifest.previous_bundle_sha256,
+            records,
             tuple(sorted(diagnostics)),
         )
     except (KeyError, TypeError, ValidationError, UnicodeError):
@@ -378,17 +394,23 @@ def _changes(before: _Snapshot, after: _Snapshot) -> tuple[RecordChange, ...]:
             if left.get("url") != right.get("url"):
                 reasons.append("url_changed")
             if (left["root_kind"], left["folder_path"]) != (
-                right["root_kind"], right["folder_path"]
+                right["root_kind"],
+                right["folder_path"],
             ):
                 reasons.append("moved")
             if left["position"] != right["position"]:
                 reasons.append("reordered")
             fields = {
-                "title", "url", "root_kind", "source_root", "folder_path", "position"
+                "title",
+                "url",
+                "root_kind",
+                "source_root",
+                "folder_path",
+                "position",
             }
-            if {
-                key: value for key, value in left.items() if key not in fields
-            } != {key: value for key, value in right.items() if key not in fields}:
+            if {key: value for key, value in left.items() if key not in fields} != {
+                key: value for key, value in right.items() if key not in fields
+            }:
                 reasons.append("metadata_changed")
             if not reasons:
                 reasons.append("unchanged")
@@ -471,10 +493,12 @@ def compare_bookmark_bundles(
             )
         if after.binding.identity_sha256 != before.binding.identity_sha256:
             diagnostics.add("INCREMENTAL_PROFILE_COVERAGE_CHANGED")
-            unavailable_profiles = tuple(sorted(
-                {item.identity for item in before.binding.profiles}
-                - {item.identity for item in after.binding.profiles}
-            ))
+            unavailable_profiles = tuple(
+                sorted(
+                    {item.identity for item in before.binding.profiles}
+                    - {item.identity for item in after.binding.profiles}
+                )
+            )
             if unavailable_profiles:
                 diagnostics.add("INCREMENTAL_PROFILE_UNAVAILABLE")
     status: Literal["baseline", "reset", "complete", "partial", "ambiguous"]
@@ -484,12 +508,8 @@ def compare_bookmark_bundles(
         or "INCREMENTAL_PROFILE_COVERAGE_CHANGED" in diagnostics
     )
     changes = _changes(before, after) if before and not partial else ()
-    ambiguous = (
-        any(len(group) > 1 for group in after.records.values())
-        or (
-            before is not None
-            and any(len(group) > 1 for group in before.records.values())
-        )
+    ambiguous = any(len(group) > 1 for group in after.records.values()) or (
+        before is not None and any(len(group) > 1 for group in before.records.values())
     )
     if partial:
         status = "partial"
@@ -506,6 +526,8 @@ def compare_bookmark_bundles(
     else:
         status = "complete"
     next_cursor = cursor
+    if not partial and not ambiguous and cursor and cursor.sequence >= 2**63 - 1:
+        raise ValueError("INCREMENTAL_CURSOR: sequence exhausted; reset explicitly")
     if not partial and not ambiguous:
         next_cursor = _cursor(
             after.binding, cursor, before.binding.bundle_sha256 if before else None
