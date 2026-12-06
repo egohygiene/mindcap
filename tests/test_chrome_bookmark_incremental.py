@@ -467,3 +467,24 @@ def test_record_schema_and_nonfinite_json_are_rejected(tmp_path):
     )
     with pytest.raises(ValueError, match="INCREMENTAL_CORRUPT"):
         compare_bookmark_bundles(nonfinite, profile_identities=identities)
+
+
+@pytest.mark.parametrize("number", [b"1e999", b"-1e999"])
+def test_exponent_overflow_has_fixed_corruption_diagnostic(tmp_path, number):
+    content, identities = package(tmp_path, [bookmark("1")])
+    corrupted = rewrite(
+        content,
+        "capture/normalized/bookmarks.json",
+        b'{"untrusted": ' + number + b"}",
+        seal=True,
+    )
+    with pytest.raises(ValueError, match="INCREMENTAL_CORRUPT"):
+        compare_bookmark_bundles(corrupted, profile_identities=identities)
+
+
+def test_deep_manifest_has_fixed_corruption_diagnostic(tmp_path):
+    content, identities = package(tmp_path, [bookmark("1")])
+    nested = b'{"schema":' + b"[" * 2000 + b"0" + b"]" * 2000 + b"}"
+    corrupted = rewrite(content, MANIFEST, nested)
+    with pytest.raises(ValueError, match="INCREMENTAL_CORRUPT"):
+        compare_bookmark_bundles(corrupted, profile_identities=identities)

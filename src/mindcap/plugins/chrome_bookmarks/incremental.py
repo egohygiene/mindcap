@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import stat
 from dataclasses import dataclass
@@ -135,9 +136,19 @@ def _invalid_constant(value: str) -> None:
     raise ValueError("INCREMENTAL_CORRUPT: standard finite JSON values required")
 
 
+def _finite_float(value: str) -> float:
+    result = float(value)
+    if not math.isfinite(result):
+        raise ValueError("INCREMENTAL_CORRUPT: finite JSON numbers required")
+    return result
+
+
 def _json(content: bytes) -> dict[str, Any]:
     value = json.loads(
-        content, object_pairs_hook=_object, parse_constant=_invalid_constant
+        content,
+        object_pairs_hook=_object,
+        parse_constant=_invalid_constant,
+        parse_float=_finite_float,
     )
     if not isinstance(value, dict):
         raise ValueError("INCREMENTAL_CORRUPT: JSON object required")
