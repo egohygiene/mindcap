@@ -111,6 +111,7 @@ def package(
         provider="chrome-bookmarks",
         source_type="bookmark-collection",
         canonical_identifier="local",
+        canonical_url=None,
         captured_at=CAPTURED_AT + timedelta(days=day),
         strategy="filesystem",
         response_units=units,
@@ -122,6 +123,7 @@ def package(
         source="",
         provider="chrome-bookmarks",
         canonical_identifier="local",
+        canonical_url=None,
         strategy="filesystem",
         artifact_root=tmp_path,
     )
