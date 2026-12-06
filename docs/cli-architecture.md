@@ -73,11 +73,16 @@ mindcap_cli/
 ├── app.py          Typer application and command registrations
 ├── runtime.py      Invocation boundaries and diagnostic option resolution
 ├── logging.py      Safe terminal errors and optional JSONL diagnostics
-└── _compat.py      Installed Typer command-engine compatibility
+├── _compat.py      Installed Typer command-engine compatibility
+└── bookmarks.py    Thin bookmark prepare/batches presentation adapter
 ```
 
-`DiagnosticTyper` assigns the same invocation boundary to every registered
-command. Command implementations remain in `app.py`.
+`DiagnosticTyper` assigns the same invocation boundary to registered commands.
+Existing command implementations remain in `app.py`; bookmark review commands
+use the same public facade as Python consumers. `prepare` composes the existing
+capture operation with the provider-owned review exporter; `batches` consumes
+an existing verified capture. The CLI contains no bookmark parsing, URL screening,
+or batch-generation logic.
 
 ---
 
@@ -167,6 +172,8 @@ mindcap auth <provider>
 mindcap doctor <provider>
 mindcap plugins list
 mindcap paths
+mindcap bookmarks prepare [options]
+mindcap bookmarks batches <bundle-path> [options]
 ```
 
 The old import `from mindcap.cli import app` is preserved as a
