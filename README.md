@@ -96,6 +96,19 @@ uv run mindcap bookmarks prepare --batch-size 25
 [Chrome bookmark walkthrough](docs/chrome-bookmarks.md) covers choosing
 profiles, other Chrome channels, saved captures, and troubleshooting.
 
+## Logs and troubleshooting
+
+Capture includes timestamped progress, grouped warnings, and actionable errors.
+Use `--verbose` for individual asset details or save sanitized diagnostics:
+
+```bash
+uv run mindcap --debug --log-file "$HOME/Downloads/mindcap-debug.jsonl" \
+  capture suno "<workspace-id>"
+```
+
+See [terminal output and diagnostics](docs/diagnostics.md) for quiet/JSON output,
+exit codes, and the diagnostic log format.
+
 ## Protect the Artifact Cache
 
 Generic capture commands default to the nearest Git repository root at:
@@ -154,6 +167,20 @@ Capture a workspace archive using a placeholder workspace UUID:
 
 ```bash
 uv run mindcap capture suno "00000000-0000-0000-0000-000000000000"
+```
+
+If audio downloads return HTTP 403, see the
+[Suno audio troubleshooting guide](docs/suno-audio.md). Metadata authentication
+and permission to download media are separate checks. The capture summary
+reports downloaded/expected primary audio and marks advertised asset failures
+as partial; archive integrity PASS checks the files that were actually saved.
+
+Inspect an existing capture without contacting Suno or printing its URLs:
+
+```bash
+uv run mindcap inspect suno \
+  ".cache/mindcap/workspaces/suno/suno-00000000-0000-0000-0000-000000000000/v1" \
+  --asset-diagnostics
 ```
 
 ## Vault Ingestion and Verification

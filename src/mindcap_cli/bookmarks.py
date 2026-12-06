@@ -17,8 +17,9 @@ from mindcap.contracts import (
     PrepareBookmarksCommand,
 )
 from mindcap.core.errors import MindcapError
+from mindcap_cli.runtime import DiagnosticTyper, diagnostic_options, fail
 
-app = typer.Typer(
+app = DiagnosticTyper(
     no_args_is_help=True,
     help="Capture local Chrome bookmarks and prepare files for manual review.",
 )
@@ -34,6 +35,9 @@ class ChromeChannel(StrEnum):
 
 
 def _render(result: BookmarkBatchesResult, *, json_output: bool, quiet: bool) -> None:
+    options = diagnostic_options()
+    json_output = json_output or options["json_output"]
+    quiet = quiet or options["quiet"]
     if json_output:
         console.print_json(data=result.model_dump(mode="json"))
         return
@@ -78,9 +82,7 @@ def _render(result: BookmarkBatchesResult, *, json_output: bool, quiet: bool) ->
 
 
 def _fail(error: Exception) -> None:
-    errors.print("Bookmark preparation failed:", style="bold red")
-    errors.print(str(error), markup=False, soft_wrap=True)
-    raise typer.Exit(code=1) from error
+    fail(error)
 
 
 @app.command()

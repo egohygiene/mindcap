@@ -220,3 +220,60 @@ def test_prepare_refuses_git_workspace_before_capture(tmp_path: Path) -> None:
     assert result.exit_code == 1
     capture.assert_not_called()
     assert not (repository / "bookmarks").exists()
+
+
+def test_global_logging_and_local_json_reach_bookmarks(tmp_path: Path) -> None:
+    source = make_profiles(tmp_path)
+    log = tmp_path / "diagnostics.jsonl"
+    result = CliRunner().invoke(
+        app,
+        [
+            "--log-file",
+            str(log),
+            "bookmarks",
+            "prepare",
+            "--json",
+            "--user-data-dir",
+            str(source),
+            "--output",
+            str(tmp_path / "review"),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.stdout)["included_count"] == 3
+    records = [json.loads(line) for line in log.read_text().splitlines()]
+    assert any(record.get("event") == "command_completed" for record in records)
+    assert "Private profile marker" not in log.read_text()
+    assert "secret-marker" not in log.read_text()
+
+
+def test_global_quiet_reaches_bookmark_rendering(tmp_path: Path) -> None:
+    source = make_profiles(tmp_path)
+    result = CliRunner().invoke(
+        app,
+        [
+            "--quiet",
+            "bookmarks",
+            "prepare",
+            "--user-data-dir",
+            str(source),
+            "--output",
+            str(tmp_path / "review"),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert Path(result.stdout.strip()).name == "batch-0001.md"
+
+
+def test_bookmark_unexpected_error_uses_shared_redacted_json_boundary() -> None:
+    with patch.object(
+        MindcapApplication,
+        "prepare_bookmarks",
+        side_effect=RuntimeError("https://user:private@host/?token=secret-marker"),
+    ):
+        result = CliRunner().invoke(app, ["bookmarks", "prepare", "--json"])
+    assert result.exit_code == 1
+    assert result.stdout == ""
+    assert json.loads(result.stderr)["error"]["code"] == "unexpected_error"
+    assert "private" not in result.output
+    assert "secret-marker" not in result.output
