@@ -75,6 +75,10 @@ contain opaque identities, normalized content hashes and JSON evidence locators.
 Titles, URLs, physical profile labels and personal paths are not copied into the
 delta or ordinary diagnostics. They remain in the private canonical snapshots.
 
+Each record evidence hash covers the stable record projection: capture time and
+physical profile labels are removed, and the supplied logical profile is
+substituted. The original normalized member bytes have a separate exact digest.
+
 Each binding records the exact whole ZIP digest, original normalized-document
 digest, stable content digest, normalized schema, producer version/revision,
 capture timestamp, channel/profile coverage and completeness. Stable content

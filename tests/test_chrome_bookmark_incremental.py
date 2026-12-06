@@ -484,7 +484,13 @@ def test_exponent_overflow_has_fixed_corruption_diagnostic(tmp_path, number):
 
 def test_deep_manifest_has_fixed_corruption_diagnostic(tmp_path):
     content, identities = package(tmp_path, [bookmark("1")])
-    nested = b'{"schema":' + b"[" * 2000 + b"0" + b"]" * 2000 + b"}"
+    nested = (
+        b'{"schema":"mindcap.captured-source-bundle/v1","unknown":'
+        + b"[" * 2000
+        + b"0"
+        + b"]" * 2000
+        + b"}"
+    )
     corrupted = rewrite(content, MANIFEST, nested)
     with pytest.raises(ValueError, match="INCREMENTAL_CORRUPT"):
         compare_bookmark_bundles(corrupted, profile_identities=identities)
