@@ -280,6 +280,9 @@ def test_fallback_collisions_are_explicit_and_never_advance_cursor(tmp_path, dat
     content, identities = package(tmp_path, [node, node])
     baseline = compare_bookmark_bundles(content, profile_identities=identities)
     assert baseline.status == "ambiguous" and baseline.cursor is None
+    assert baseline.changes[0].reasons == ("ambiguous",)
+    assert not baseline.changes[0].before
+    assert len(baseline.changes[0].after) == 2
     delta = compare_bookmark_bundles(
         content, profile_identities=identities, prior=content
     )
@@ -442,3 +445,25 @@ def test_provider_node_identity_and_exhausted_cursor(tmp_path):
         compare_bookmark_bundles(
             current, profile_identities=identities, prior=prior, cursor=exhausted
         )
+
+
+def test_record_schema_and_nonfinite_json_are_rejected(tmp_path):
+    content, identities = package(tmp_path, [bookmark("1")])
+    document = json.loads(unpack(content)["capture/normalized/bookmarks.json"])
+    document["bookmark_records"][0]["schema_version"] = "unsupported/v999"
+    unsupported = rewrite(
+        content,
+        "capture/normalized/bookmarks.json",
+        canonical_json_bytes(document),
+        seal=True,
+    )
+    with pytest.raises(ValueError, match="INCREMENTAL_VERSION"):
+        compare_bookmark_bundles(unsupported, profile_identities=identities)
+    nonfinite = rewrite(
+        content,
+        "capture/normalized/bookmarks.json",
+        b'{"untrusted": NaN}',
+        seal=True,
+    )
+    with pytest.raises(ValueError, match="INCREMENTAL_CORRUPT"):
+        compare_bookmark_bundles(nonfinite, profile_identities=identities)

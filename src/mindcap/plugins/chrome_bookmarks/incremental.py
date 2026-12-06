@@ -131,8 +131,14 @@ def _object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return result
 
 
+def _invalid_constant(value: str) -> None:
+    raise ValueError("INCREMENTAL_CORRUPT: standard finite JSON values required")
+
+
 def _json(content: bytes) -> dict[str, Any]:
-    value = json.loads(content, object_pairs_hook=_object)
+    value = json.loads(
+        content, object_pairs_hook=_object, parse_constant=_invalid_constant
+    )
     if not isinstance(value, dict):
         raise ValueError("INCREMENTAL_CORRUPT: JSON object required")
     return value
@@ -253,6 +259,11 @@ def _snapshot(content: bytes, identities: dict[str, str]) -> _Snapshot:
                 raise ValueError("INCREMENTAL_BUDGET: normalized record limit exceeded")
             for index, record in enumerate(rows):
                 channel, logical = logical_profiles[record["profile_id"]]
+                if record.get("schema_version") != "mindcap.normalized-bookmark/v0.1":
+                    raise ValueError(
+                        "INCREMENTAL_VERSION: supported normalized record "
+                        "schema required"
+                    )
                 if (
                     record.get("record_type") != kind
                     or record.get("browser_channel") != channel
@@ -349,7 +360,7 @@ def _snapshot(content: bytes, identities: dict[str, str]) -> _Snapshot:
             records,
             tuple(sorted(diagnostics)),
         )
-    except (KeyError, TypeError, ValidationError, UnicodeError):
+    except (KeyError, TypeError, ValidationError, UnicodeError, RecursionError):
         raise ValueError(
             "INCREMENTAL_CORRUPT: verify normalized records and profile mappings"
         ) from None
@@ -370,11 +381,14 @@ def _cursor(
     )
 
 
-def _changes(before: _Snapshot, after: _Snapshot) -> tuple[RecordChange, ...]:
+def _changes(before: _Snapshot | None, after: _Snapshot) -> tuple[RecordChange, ...]:
     changes = []
-    for identity in sorted(before.records.keys() | after.records.keys()):
-        old = before.records.get(identity, [])
+    prior_records = before.records if before else {}
+    for identity in sorted(prior_records.keys() | after.records.keys()):
+        old = prior_records.get(identity, [])
         new = after.records.get(identity, [])
+        if before is None and len(new) <= 1:
+            continue
         exemplar = (new or old)[0]
         reasons: list[Reason] = []
         if len(old) > 1 or len(new) > 1:
@@ -507,7 +521,7 @@ def compare_bookmark_bundles(
         or (before is not None and before.binding.status == "partial")
         or "INCREMENTAL_PROFILE_COVERAGE_CHANGED" in diagnostics
     )
-    changes = _changes(before, after) if before and not partial else ()
+    changes = _changes(before, after) if not partial else ()
     ambiguous = any(len(group) > 1 for group in after.records.values()) or (
         before is not None and any(len(group) > 1 for group in before.records.values())
     )
