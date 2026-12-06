@@ -36,6 +36,11 @@ delta = compare_bookmark_bundles(
 # BookmarkCursor.model_validate_json(...) reads a saved cursor.
 ```
 
+The comparison reads the preserved original capture document, whose profile IDs
+remain capture identifiers. Pass the same physical-to-logical profile map used
+for export. The separate normalized unit projections already contain logical
+profile IDs; they are not the comparison input.
+
 A first complete comparison without a prior produces `baseline`, sequence 1.
 A selected prior without a cursor establishes an explicit two-observation lineage,
 sequence 2; it does not claim older history. Subsequent comparisons validate the

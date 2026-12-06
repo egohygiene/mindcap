@@ -494,3 +494,49 @@ def test_deep_manifest_has_fixed_corruption_diagnostic(tmp_path):
     corrupted = rewrite(content, MANIFEST, nested)
     with pytest.raises(ValueError, match="INCREMENTAL_CORRUPT"):
         compare_bookmark_bundles(corrupted, profile_identities=identities)
+
+
+@pytest.mark.parametrize("raw", [None, "", 0, "0", "nonnumeric", "9" * 30])
+def test_forged_parsed_timestamp_cannot_establish_or_advance_cursor(tmp_path, raw):
+    prior, identities = package(tmp_path / "prior", [bookmark(None)])
+    cursor = compare_bookmark_bundles(prior, profile_identities=identities).cursor
+    current, _ = package(
+        tmp_path / "current",
+        [bookmark(None, "Unrelated title", url="chrome://synthetic-unrelated")],
+        day=1,
+    )
+    document = json.loads(unpack(current)["capture/normalized/bookmarks.json"])
+    document["bookmark_records"][0]["date_added_status"] = "parsed"
+    document["bookmark_records"][0]["date_added_raw"] = raw
+    corrupted = rewrite(
+        current,
+        "capture/normalized/bookmarks.json",
+        canonical_json_bytes(document),
+        seal=True,
+    )
+    with pytest.raises(ValueError, match="INCREMENTAL_CORRUPT") as caught:
+        compare_bookmark_bundles(corrupted, profile_identities=identities)
+    assert "Unrelated title" not in str(caught.value)
+    assert "chrome://synthetic-unrelated" not in str(caught.value)
+    with pytest.raises(ValueError, match="INCREMENTAL_CORRUPT"):
+        compare_bookmark_bundles(
+            corrupted, profile_identities=identities, prior=prior, cursor=cursor
+        )
+
+
+@pytest.mark.parametrize("raw", [None, "0"])
+def test_canonical_missing_and_zero_timestamps_retain_content_fallback(tmp_path, raw):
+    nodes = [bookmark(None, date_added=raw)]
+    prior, identities = package(tmp_path / "prior", nodes)
+    baseline = compare_bookmark_bundles(prior, profile_identities=identities)
+    current, _ = package(tmp_path / "current", nodes, day=1)
+    delta = compare_bookmark_bundles(
+        current,
+        profile_identities=identities,
+        prior=prior,
+        cursor=baseline.cursor,
+    )
+    assert delta.status == "complete"
+    assert delta.changes[0].identity_basis == "fallback-content"
+    assert delta.changes[0].reasons == ("unchanged",)
+    assert delta.cursor.sequence == 2

@@ -25,6 +25,7 @@ from mindcap.contracts.source_bundle import (
     portable_member,
 )
 from mindcap.core.hashing import canonical_json_bytes, sha256_bytes
+from mindcap.plugins.chrome_bookmarks.parser import normalize_chrome_timestamp
 
 NORMALIZED = "capture/normalized/bookmarks.json"
 NORMALIZED_SCHEMA: Final = "mindcap.chrome-bookmarks.normalized/v0.1"
@@ -310,7 +311,15 @@ def _snapshot(content: bytes, identities: dict[str, str]) -> _Snapshot:
                 elif record.get("source_node_id"):
                     basis, provider_id = "provider-node", record["source_node_id"]
                 elif record.get("date_added_status") == "parsed":
-                    basis, provider_id = "fallback-created", record["date_added_raw"]
+                    raw_added = record.get("date_added_raw")
+                    if (
+                        not isinstance(raw_added, str)
+                        or normalize_chrome_timestamp(raw_added)["status"] != "parsed"
+                    ):
+                        raise ValueError(
+                            "INCREMENTAL_CORRUPT: invalid fallback creation timestamp"
+                        )
+                    basis, provider_id = "fallback-created", raw_added
                 else:
                     basis = "fallback-content"
                     provider_id = [
