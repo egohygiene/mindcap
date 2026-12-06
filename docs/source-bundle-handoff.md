@@ -66,7 +66,9 @@ The first full local run passed 620 tests; two existing loopback endpoint tests
 were blocked by the execution sandbox. A socket-enabled full rerun is recorded
 in the PR. Ruff passes repository-wide. No GitHub workflow is manually launched.
 
-Full #35 still owns snapshot comparisons, additions/moves/renames/tombstones,
-cursor/reset handling, cross-platform recurrence and actual consumer acceptance.
+The Chrome plugin now has a separate [private incremental comparison API](chrome-bookmarks-incremental.md)
+for selected verified exports, identity/delta evidence and cursor/reset handling.
+It does not change this v1 wire's advertised capabilities. Full #35 still owns
+cross-platform recurrence, neutral delta adoption and actual consumer acceptance.
 The new schema is proposed until reviewed. Mindgarden must pin this draft's exact
 source/schema and prove its own adapter without importing Mindcap internals.
