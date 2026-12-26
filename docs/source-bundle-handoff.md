@@ -72,3 +72,5 @@ It does not change this v1 wire's advertised capabilities. Full #35 still owns
 cross-platform recurrence, neutral delta adoption and actual consumer acceptance.
 The new schema is proposed until reviewed. Mindgarden must pin this draft's exact
 source/schema and prove its own adapter without importing Mindcap internals.
+
+See the [offline Apify comparison](apify-evaluation.md) for differences between a saved page and a dataset export.
