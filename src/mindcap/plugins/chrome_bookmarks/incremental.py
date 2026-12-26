@@ -222,10 +222,14 @@ def _snapshot(content: bytes, identities: dict[str, str]) -> _Snapshot:
             raise ValueError(
                 "INCREMENTAL_VERSION: export a supported verified bookmark capture"
             )
+        if document.get("strategy") == "netscape-html":
+            raise ValueError(
+                "INCREMENTAL_PROFILE: HTML exports have no native profile identity"
+            )
         profiles = document["profiles"]
         if not isinstance(profiles, list) or not profiles:
             raise ValueError("INCREMENTAL_PROFILE: recapture unavailable profiles")
-        coverage = []
+        coverage: list[ProfileCoverage] = []
         logical_profiles: dict[str, tuple[str, str]] = {}
         for profile in profiles:
             physical = profile["profile_id"]

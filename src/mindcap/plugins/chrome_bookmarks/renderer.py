@@ -14,6 +14,8 @@ def render_chrome_bookmarks_markdown(normalized: dict[str, Any]) -> str:
         "",
         "## Profiles",
     ]
+    if not normalized.get("profiles"):
+        lines[-1] = "Source: Netscape HTML export without a native profile."
     for profile in normalized.get("profiles") or []:
         name = profile.get("profile_name") or profile.get("profile_directory_name")
         lines.append(

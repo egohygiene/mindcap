@@ -8,6 +8,48 @@ This workflow reads your existing bookmark files. It does not open Chrome,
 authenticate, visit bookmark URLs, modify Chrome, delete duplicates, or decide
 which resources belong in Akashic. Reviewing the batches is the next step.
 
+## Capture an exported HTML file
+
+If you already exported bookmarks, run this from a checkout after `uv sync --locked`.
+
+```sh
+uv run mindcap capture chrome-bookmarks "./bookmarks.html" --strategy netscape-html --output "$HOME/private/mindcap" --json
+```
+
+Select one regular file. Omit profile and user-data options. The default
+`filesystem` strategy still reads native JSON. The HTML strategy reads the file
+once, without locating a browser or following URLs. Review the export for
+sensitive URLs before capture. Keep all artifacts private, including the raw
+HTML, icons and untrusted URL schemes. Never open the archived bytes as a page.
+
+The raw index points to the exact bytes stored as a non-executable `.bin`
+with media type `text/html`, source format `netscape-html` and SHA-256.
+Identical input at the same source returns the prior verified version. Any
+byte change, including line endings, contributes to a new immutable version.
+Observation time lives at the document level. The v0.1 normalized records
+retain decoded titles and URL values with their original case, escapes and
+query order. Attribute names are lowercased, values are entity-decoded and
+the raw copy retains exact spelling. Zero-based `source_order` spans folders
+and links. `position` counts siblings, including folders.
+
+Supported input is a UTF-8 Netscape list (optional BOM), with nested
+`H3` / `DL` folders and text-only `A HREF` entries. Empty exports, unmatched
+lists, missing links, duplicate attributes, descriptions, separators,
+nested title markup and depths over 128 lists fail before publication.
+Exported ADD_DATE, LAST_MODIFIED and LAST_VISIT are Unix seconds. Invalid
+values remain raw with a warning, incomplete CLI status and partial handoff.
+No Chrome epoch conversion or inferred browser, profile, GUID or node ID
+is used. Pass `profile_identities={}` to
+[`bookmark_source_bundle`](source-bundle-handoff.md) for snapshot-local
+occurrences. Native incremental comparison requires native profiles.
+
+[Akashic intake](https://github.com/egohygiene/akashic/blob/cd6a86488c26557e93ca85db23f3a8594b1c231a/scripts/lib/bookmark-intake.mjs)
+projects folder paths, labels and URL candidates for curation. Its JavaScript
+parser skips missing HREFs and omits arbitrary attributes and empty folders.
+Mindcap uses Python's standard HTML parser for strict source capture, avoiding
+a Node runtime dependency. URL identity, freshness, review and browser changes
+remain downstream.
+
 ## Start from a checkout
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if needed,
