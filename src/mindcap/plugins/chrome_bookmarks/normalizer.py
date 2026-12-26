@@ -6,6 +6,7 @@ from typing import Any
 
 from mindcap.core.errors import NormalizationError
 from mindcap.core.models import CaptureEnvelope
+from mindcap.plugins.chrome_bookmarks.html_export import FORMAT, parse_export
 from mindcap.plugins.chrome_bookmarks.models import ChromeProfile
 from mindcap.plugins.chrome_bookmarks.parser import parse_bookmark_bytes
 
@@ -35,6 +36,44 @@ def normalize_chrome_bookmarks(
     envelope: CaptureEnvelope,
     requested_identifier: str,
 ) -> dict[str, Any]:
+    if envelope.strategy == FORMAT:
+        if len(envelope.response_units) != 1:
+            raise NormalizationError("Expected one bookmark HTML response.")
+        parsed = parse_export(envelope.response_units[0].body)
+        profiles: list[dict[str, Any]] = []
+        bookmark_records = parsed.bookmarks
+        folder_records = parsed.folders
+        warnings = list(dict.fromkeys([*envelope.warnings, *parsed.warnings]))
+        envelope.warnings = warnings
+        envelope.safe_metadata["capture_complete"] = not warnings
+    else:
+        profiles, bookmark_records, folder_records, warnings = _native_records(envelope)
+
+    return {
+        "schema": "mindcap.chrome-bookmarks.normalized/v0.1",
+        "provider": "chrome-bookmarks",
+        "source_type": "bookmark-collection",
+        "source_id": f"chrome-bookmarks-{requested_identifier}",
+        "canonical_identifier": requested_identifier,
+        "canonical_url": None,
+        "captured_at": envelope.captured_at.isoformat().replace("+00:00", "Z"),
+        "strategy": envelope.strategy,
+        "warnings": warnings,
+        "profiles": profiles,
+        "bookmark_records": bookmark_records,
+        "folder_records": folder_records,
+        "summary": {
+            "profile_count": len(profiles),
+            "bookmark_count": len(bookmark_records),
+            "folder_count": len(folder_records),
+        },
+        "safe_metadata": dict(envelope.safe_metadata),
+    }
+
+
+def _native_records(
+    envelope: CaptureEnvelope,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[str]]:
     unit_by_id = {unit.unit_id: unit for unit in envelope.response_units}
     profiles_metadata = envelope.safe_metadata.get("profiles")
     if not isinstance(profiles_metadata, list) or not profiles_metadata:
@@ -93,23 +132,4 @@ def normalize_chrome_bookmarks(
             "Chrome Bookmarks capture did not yield any readable profiles."
         )
 
-    return {
-        "schema": "mindcap.chrome-bookmarks.normalized/v0.1",
-        "provider": "chrome-bookmarks",
-        "source_type": "bookmark-collection",
-        "source_id": f"chrome-bookmarks-{requested_identifier}",
-        "canonical_identifier": requested_identifier,
-        "canonical_url": None,
-        "captured_at": envelope.captured_at.isoformat().replace("+00:00", "Z"),
-        "strategy": envelope.strategy,
-        "warnings": warnings,
-        "profiles": profiles,
-        "bookmark_records": bookmark_records,
-        "folder_records": folder_records,
-        "summary": {
-            "profile_count": len(profiles),
-            "bookmark_count": len(bookmark_records),
-            "folder_count": len(folder_records),
-        },
-        "safe_metadata": dict(envelope.safe_metadata),
-    }
+    return profiles, bookmark_records, folder_records, warnings

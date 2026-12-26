@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from typing import Literal
 
 from mindcap.contracts.source_bundle import (
     HandoffUnit,
@@ -16,6 +17,7 @@ from mindcap.core.hashing import canonical_json_bytes, sha256_bytes
 from mindcap.plugins.chrome_bookmarks.archive.verifier import (
     verify_chrome_bookmarks_bundle,
 )
+from mindcap.plugins.chrome_bookmarks.html_export import FORMAT
 
 
 def bookmark_source_bundle(
@@ -30,7 +32,7 @@ def bookmark_source_bundle(
     directory = directory.absolute()
     if any(path.is_symlink() for path in (directory, *directory.parents)):
         raise ValueError("HANDOFF_PATH: explicit ordinary capture directory required")
-    files = {}
+    files: dict[str, bytes] = {}
     total = 0
     for path in sorted(directory.rglob("*")):
         if path.is_symlink() or (not path.is_file() and not path.is_dir()):
@@ -74,12 +76,19 @@ def bookmark_source_bundle(
     units = []
     normalized = set()
     seen = set()
+    export = document.get("strategy") == FORMAT
     for index, record in enumerate(document["bookmark_records"]):
         profile = profile_identities.get(record["profile_id"])
-        if not profile or not re.fullmatch(r"[a-zA-Z0-9:._-]{1,512}", profile):
-            raise ValueError("HANDOFF_IDENTITY: supply logical profile identities")
         provider_id = record.get("source_guid") or record.get("source_node_id")
-        basis = "observed" if provider_id else "snapshot-local"
+        if export:
+            if record["profile_id"] is not None or provider_id:
+                raise ValueError("HANDOFF_IDENTITY: unexpected native export identity")
+            profile = None
+        elif not profile or not re.fullmatch(r"[a-zA-Z0-9:._-]{1,512}", profile):
+            raise ValueError("HANDOFF_IDENTITY: supply logical profile identities")
+        basis: Literal["observed", "snapshot-local"] = (
+            "observed" if provider_id else "snapshot-local"
+        )
         identity_data = (
             [profile, provider_id]
             if provider_id

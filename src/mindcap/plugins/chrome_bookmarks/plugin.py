@@ -11,6 +11,7 @@ from mindcap.plugins.chrome_bookmarks.archive.storage import (
     ChromeBookmarksStorageStrategy,
 )
 from mindcap.plugins.chrome_bookmarks.discovery import discover_profiles
+from mindcap.plugins.chrome_bookmarks.html_export import BookmarkHTMLStrategy
 from mindcap.plugins.chrome_bookmarks.identifiers import (
     canonicalize_chrome_bookmarks_identifier,
     supports_chrome_bookmarks_source,
@@ -155,7 +156,7 @@ class ChromeBookmarksPlugin:
         return "filesystem"
 
     def strategies(self) -> tuple[str, ...]:
-        return ("filesystem",)
+        return ("filesystem", BookmarkHTMLStrategy.name)
 
     def strategy(
         self,
@@ -163,7 +164,8 @@ class ChromeBookmarksPlugin:
         reporter: CaptureProgressReporter | None = None,
     ) -> CaptureStrategy:
         strategies: dict[str, CaptureStrategy] = {
-            "filesystem": ChromeBookmarksCaptureStrategy(reporter=reporter)
+            "filesystem": ChromeBookmarksCaptureStrategy(reporter=reporter),
+            BookmarkHTMLStrategy.name: BookmarkHTMLStrategy(),
         }
         try:
             return strategies[name]
