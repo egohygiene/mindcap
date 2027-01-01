@@ -84,6 +84,7 @@ class GitHubStrategy:
             "User-Agent": "mindcap",
             "X-GitHub-Api-Version": "2022-11-28",
         }
+        token = ""
         if private:
             token = os.environ.get("MINDCAP_GITHUB_TOKEN", "")
             if not token or not token.isascii() or not token.replace("_", "").isalnum():
@@ -136,14 +137,15 @@ class GitHubStrategy:
         stopped = False
 
         def save(key: str, rows: list[Row]) -> None:
-            if private and token.encode() in canonical_json_bytes(rows):
+            body = canonical_json_bytes(rows)
+            if token and token.encode() in body:
                 raise CaptureFailedError("Credential in retained metadata.")
             units.append(
                 RawResponseUnit(
                     unit_id=key,
                     sequence=len(units),
                     media_type="application/json",
-                    body=canonical_json_bytes(rows),
+                    body=body,
                 )
             )
 
@@ -166,11 +168,17 @@ class GitHubStrategy:
                             warnings.append("HISTORY_DIVERGED")
                             yield from pages("commits", "/commits", sha=head)
                             return
+                        total = positive(data["total_commits"])
+                        if (
+                            not more
+                            and (page - 1) * PAGE_SIZE + len(data["commits"]) != total
+                        ):
+                            warnings.append("COMMITS_PAGINATION_GAP")
                         data = data["commits"]
                     if (
                         not isinstance(data, list)
                         or len(data) > PAGE_SIZE
-                        or (not data and (more or page > 1))
+                        or (not data and (more or page > 1 or surface == "commits"))
                     ):
                         raise Unavailable("PAGINATION_GAP")
                     yield page, data
@@ -180,7 +188,7 @@ class GitHubStrategy:
                     stopped = error.args[0] == "RATE_LIMIT"
                     warnings.append(f"{surface.upper()}_{error.args[0]}")
                     return
-                except (TypeError, KeyError):
+                except (ValueError, TypeError, KeyError):
                     warnings.append(surface.upper() + "_INVALID_PAGE")
                     return
             warnings.append(surface.upper() + "_PAGE_LIMIT")

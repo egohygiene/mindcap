@@ -59,6 +59,7 @@ class Fixture:
                 "status": "diverged" if self.diverged else "ahead",
                 "merge_base_commit": {"sha": "a" * 40},
                 "commits": [commit],
+                "total_commits": 1,
             }, False
         issue = {
             "id": 101,

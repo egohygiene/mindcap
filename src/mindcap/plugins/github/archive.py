@@ -25,7 +25,7 @@ from mindcap.core.errors import VerificationError
 from mindcap.core.hashing import canonical_json_bytes, sha256_bytes
 from mindcap.core.models import CaptureEnvelope, CaptureRequest, StoredBundle
 
-from .records import Row, normalize, revision
+from .records import Row, normalize, revision, timestamp
 
 MAX_PACKAGE = 8 * 1024 * 1024
 
@@ -127,6 +127,8 @@ def _inspect(payload: bytes) -> Parent:
         raise ValueError
     (repo,) = pages["repository"]
     since = pages["selection"][0]["issues_since"]
+    if since is not None:
+        timestamp(since)
     if not any(w.startswith("ISSUES_") for w in manifest.warnings):
         times = [
             record["updated_at"]
@@ -136,7 +138,7 @@ def _inspect(payload: bytes) -> Parent:
         if times:
             # GitHub's since is exclusive. Re-read ties at the page boundary.
             latest = datetime.fromisoformat(max(times)) - timedelta(seconds=1)
-            since = latest.strftime("%Y-%m-%dT%H:%M:%SZ")
+            since = max(since or "", latest.strftime("%Y-%m-%dT%H:%M:%SZ"))
     return Parent(
         manifest.source_id,
         repo["visibility"],

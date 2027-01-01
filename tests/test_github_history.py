@@ -189,3 +189,52 @@ def test_http_diagnostics_are_fixed_codes(monkeypatch, code, reason):
     with pytest.raises(api.Unavailable) as error:
         api.get("fictional/grove", {"Authorization": SECRET})
     assert str(error.value) == reason
+
+
+def test_partial_compare_and_removed_objects_do_not_manufacture_deletions(tmp_path):
+    class ShortPage(Fixture):
+        def __call__(self, path, headers):
+            data, more = super().__call__(path, headers)
+            if "/compare/" in path:
+                data["total_commits"] = 3
+            if "/tags?" in path:
+                data = []
+            if "/issues?" in path:
+                data = [data[1]]
+            return data, more
+
+    first = Fixture().capture(tmp_path)
+    manifest, rows = unpack(ShortPage(2).capture(tmp_path, first))
+    assert "COMMITS_PAGINATION_GAP" in manifest["warnings"]
+    assert "issue:101" not in rows
+    assert not any(row.get("state") == "deleted" for row in rows.values())
+    assert "issue:101" in unpack(first)[1]
+
+
+def test_malformed_rows_stay_out_of_the_archive(tmp_path):
+    class Corrupt(Fixture):
+        def __call__(self, path, headers):
+            data, more = super().__call__(path, headers)
+            if "/issues?" in path:
+                data[0]["id"] = True
+                data[1]["state"] = SECRET
+            return data, more
+
+    manifest, rows = unpack(Corrupt().capture(tmp_path))
+    assert manifest["warnings"] == ["ISSUES_INVALID_RECORD"]
+    assert not {"issue:101", "pull-request:102"}.intersection(rows)
+
+
+def test_private_access_requires_explicit_matching_visibility(tmp_path):
+    class Unexpected(Fixture):
+        def __call__(self, path, headers):
+            data, more = super().__call__(path, headers)
+            if path == self.name:
+                data.update(visibility="private", private=True)
+            return data, more
+
+    fixture = Unexpected()
+    with pytest.raises(InvalidSourceError):
+        fixture.capture(tmp_path)
+    assert fixture.calls == [fixture.name]
+    assert not list(tmp_path.iterdir())
