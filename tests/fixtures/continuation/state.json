@@ -1,0 +1,143 @@
+{
+  "schema": "mindcap.continuation-state/v1-draft",
+  "archive_id": "example-export",
+  "archive_revision": 1,
+  "as_of": "2026-12-01T12:00:00Z",
+  "purpose": "Resume the local preview experiment.",
+  "scope": "Fictional records in an isolated workspace.",
+  "facts": [
+    {
+      "id": "fact-goal",
+      "key": "goal",
+      "kind": "goal",
+      "status": "confirmed",
+      "value": "Produce a local, reproducible preview.",
+      "evidence": {
+        "member": "CHAT-SUMMARY.md",
+        "sha256": "840dc03d506e0a1b587db078c55cd3a882154b034df822b1035062c5334e8c60"
+      }
+    },
+    {
+      "id": "fact-test",
+      "key": "test",
+      "kind": "success",
+      "status": "confirmed",
+      "value": "The preview must keep source identifiers.",
+      "evidence": {
+        "member": "CHAT-SUMMARY.md",
+        "sha256": "840dc03d506e0a1b587db078c55cd3a882154b034df822b1035062c5334e8c60"
+      }
+    },
+    {
+      "id": "fact-privacy",
+      "key": "privacy",
+      "kind": "constraint",
+      "status": "confirmed",
+      "value": "Keep all source material private.",
+      "evidence": {
+        "member": "CHAT-SUMMARY.md",
+        "sha256": "840dc03d506e0a1b587db078c55cd3a882154b034df822b1035062c5334e8c60"
+      }
+    },
+    {
+      "id": "fact-remote",
+      "key": "remote",
+      "kind": "exclusion",
+      "status": "confirmed",
+      "value": "No external delivery.",
+      "evidence": {
+        "member": "CHAT-SUMMARY.md",
+        "sha256": "840dc03d506e0a1b587db078c55cd3a882154b034df822b1035062c5334e8c60"
+      }
+    },
+    {
+      "id": "fact-format",
+      "key": "format",
+      "kind": "decision",
+      "status": "confirmed",
+      "value": "Use JSON for the preview.",
+      "evidence": {
+        "member": "CHAT-SUMMARY.md",
+        "sha256": "840dc03d506e0a1b587db078c55cd3a882154b034df822b1035062c5334e8c60"
+      },
+      "rationale": "The importer reads structured records."
+    },
+    {
+      "id": "fact-progress",
+      "key": "progress",
+      "kind": "current",
+      "status": "confirmed",
+      "value": "The local preview exists.",
+      "evidence": {
+        "member": "CHAT-SUMMARY.md",
+        "sha256": "840dc03d506e0a1b587db078c55cd3a882154b034df822b1035062c5334e8c60"
+      }
+    },
+    {
+      "id": "fact-review",
+      "key": "review",
+      "kind": "completed",
+      "status": "confirmed",
+      "value": "The preview passed the identifier check.",
+      "evidence": {
+        "member": "CHAT-SUMMARY.md",
+        "sha256": "840dc03d506e0a1b587db078c55cd3a882154b034df822b1035062c5334e8c60"
+      }
+    },
+    {
+      "id": "fact-choice",
+      "key": "choice",
+      "kind": "question",
+      "status": "open",
+      "value": "Should the preview also include labels?",
+      "evidence": {
+        "member": "CHAT-SUMMARY.md",
+        "sha256": "840dc03d506e0a1b587db078c55cd3a882154b034df822b1035062c5334e8c60"
+      }
+    },
+    {
+      "id": "fact-compatibility",
+      "key": "compatibility",
+      "kind": "risk",
+      "status": "uncertain",
+      "value": "A legacy consumer may reject a new field.",
+      "evidence": {
+        "member": "CHAT-SUMMARY.md",
+        "sha256": "840dc03d506e0a1b587db078c55cd3a882154b034df822b1035062c5334e8c60"
+      }
+    },
+    {
+      "id": "fact-fixture",
+      "key": "fixture",
+      "kind": "artifact",
+      "status": "confirmed",
+      "value": "The example preview contains one fictional record.",
+      "evidence": {
+        "member": "CHAT-SUMMARY.md",
+        "sha256": "840dc03d506e0a1b587db078c55cd3a882154b034df822b1035062c5334e8c60"
+      }
+    },
+    {
+      "id": "fact-plan",
+      "key": "plan",
+      "kind": "next",
+      "status": "proposed",
+      "value": "Clarify whether labels are required before changing output.",
+      "evidence": {
+        "member": "CHAT-SUMMARY.md",
+        "sha256": "840dc03d506e0a1b587db078c55cd3a882154b034df822b1035062c5334e8c60"
+      }
+    },
+    {
+      "id": "fact-owner",
+      "key": "owner",
+      "kind": "artifact",
+      "status": "withheld",
+      "value": null,
+      "evidence": {
+        "member": "CHAT-SUMMARY.md",
+        "sha256": "840dc03d506e0a1b587db078c55cd3a882154b034df822b1035062c5334e8c60"
+      }
+    }
+  ]
+}

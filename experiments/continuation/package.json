@@ -1,0 +1,7 @@
+{
+  "name": "mindcap-continuation-pilot",
+  "private": true,
+  "dependencies": {
+    "js-tiktoken": "1.0.21"
+  }
+}

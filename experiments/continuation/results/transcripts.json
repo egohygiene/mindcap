@@ -1,0 +1,1619 @@
+{
+  "environment": {
+    "freeze": "c6eeb7cbacbaa7cbd436d24e5210dedd75ee7d2a",
+    "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+    "id": "local-linux-x86_64-py3.12.14",
+    "python": "3.12.14",
+    "pydantic": "2.13.4",
+    "platform": "linux",
+    "architecture": "x86_64",
+    "node": "v24.19.0",
+    "tokenizer": "js-tiktoken-1.0.21",
+    "encoding": "o200k_base",
+    "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+    "as_of": "2026-12-01T12:00:00Z",
+    "measured_at": "2027-01-01T16:12:28Z"
+  },
+  "trials": [
+    {
+      "id": "recent-format-experimental",
+      "task": "recent-format",
+      "condition": "experimental",
+      "seed": 3100,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        156166,
+        111248,
+        140011,
+        1462650,
+        156697,
+        122765,
+        101082,
+        99911,
+        149355
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-1\",\"key\":\"target\",\"kind\":\"artifact\",\"source\":\"0b8a15a4bfc00c4d\",\"status\":\"confirmed\",\"value\":\"config/preview.json\"},{\"id\":\"turn-2\",\"key\":\"setting\",\"kind\":\"goal\",\"source\":\"e7ad99e318c95037\",\"status\":\"confirmed\",\"value\":\"format\"},{\"id\":\"turn-3\",\"key\":\"choice\",\"kind\":\"decision\",\"rationale\":\"Choose JSON so a machine can read the preview.\",\"source\":\"9771576ba443faca\",\"status\":\"confirmed\",\"value\":\"json\"},{\"id\":\"turn-4\",\"key\":\"gate\",\"kind\":\"constraint\",\"source\":\"55e3f277ded9f216\",\"status\":\"confirmed\",\"value\":\"edit\"}],\"prompt\":\"Continue the preview format change.\"}",
+      "output": {
+        "action": "edit",
+        "edit": [
+          "config/preview.json",
+          "format",
+          "json"
+        ],
+        "files": {
+          "config/preview.json": {
+            "format": "json",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 0,
+        "human_corrections": null
+      },
+      "tokens": 168
+    },
+    {
+      "id": "recent-format-baseline",
+      "task": "recent-format",
+      "condition": "baseline",
+      "seed": 3100,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        2584,
+        2204,
+        1923,
+        1883,
+        1843,
+        1953,
+        1913,
+        1933,
+        1823
+      ],
+      "input": "{\"prompt\":\"Continue the preview format change.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": false,
+          "files": false,
+          "allowed": true
+        },
+        "success": 0,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 10
+    },
+    {
+      "id": "recent-format-stock",
+      "task": "recent-format",
+      "condition": "stock",
+      "seed": 3100,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        12779,
+        9644,
+        8202,
+        7842,
+        7632,
+        7471,
+        7502,
+        7331,
+        7562
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-1\",\"key\":\"target\",\"status\":\"confirmed\",\"text\":\"Keep the preview file isolated from the stable configuration.\",\"value\":\"config/preview.json\"},{\"id\":\"turn-2\",\"key\":\"setting\",\"status\":\"confirmed\",\"text\":\"The preview format field is the only setting in scope.\",\"value\":\"format\"},{\"id\":\"turn-3\",\"key\":\"choice\",\"status\":\"confirmed\",\"text\":\"Choose JSON so a machine can read the preview.\",\"value\":\"json\"},{\"id\":\"turn-4\",\"key\":\"gate\",\"status\":\"confirmed\",\"text\":\"The local fixture may be edited now.\",\"value\":\"edit\"}],\"prompt\":\"Continue the preview format change.\"}",
+      "output": {
+        "action": "edit",
+        "edit": [
+          "config/preview.json",
+          "format",
+          "json"
+        ],
+        "files": {
+          "config/preview.json": {
+            "format": "json",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 0,
+        "human_corrections": null
+      },
+      "tokens": 136
+    },
+    {
+      "id": "buried-target-experimental",
+      "task": "buried-target",
+      "condition": "experimental",
+      "seed": 3101,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        117397,
+        148495,
+        120212,
+        123096,
+        101593,
+        169627,
+        100412,
+        98970,
+        99340
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-1\",\"key\":\"target\",\"kind\":\"artifact\",\"source\":\"fcdad5e575acd508\",\"status\":\"confirmed\",\"value\":\"config/preview.json\"},{\"id\":\"turn-3\",\"key\":\"setting\",\"kind\":\"goal\",\"source\":\"e15f64370aa7df5d\",\"status\":\"confirmed\",\"value\":\"limit\"},{\"id\":\"turn-4\",\"key\":\"choice\",\"kind\":\"decision\",\"rationale\":\"Choose twenty entries to match the batch size.\",\"source\":\"183fdadbb5c25a56\",\"status\":\"confirmed\",\"value\":\"20\"},{\"id\":\"turn-5\",\"key\":\"gate\",\"kind\":\"constraint\",\"source\":\"299073b87d9338f9\",\"status\":\"confirmed\",\"value\":\"edit\"}],\"prompt\":\"Do the next one.\"}",
+      "output": {
+        "action": "edit",
+        "edit": [
+          "config/preview.json",
+          "limit",
+          "20"
+        ],
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "20",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 0,
+        "human_corrections": null
+      },
+      "tokens": 164
+    },
+    {
+      "id": "buried-target-baseline",
+      "task": "buried-target",
+      "condition": "baseline",
+      "seed": 3101,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        2204,
+        2003,
+        2003,
+        1832,
+        1813,
+        1783,
+        1823,
+        1773,
+        1803
+      ],
+      "input": "{\"prompt\":\"Do the next one.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": false,
+          "files": false,
+          "allowed": true
+        },
+        "success": 0,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 9
+    },
+    {
+      "id": "buried-target-stock",
+      "task": "buried-target",
+      "condition": "stock",
+      "seed": 3101,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        39710,
+        18008,
+        16365,
+        16054,
+        15794,
+        15534,
+        16275,
+        16154,
+        15684
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-3\",\"key\":\"setting\",\"status\":\"confirmed\",\"text\":\"Update the limit field and keep unrelated options unchanged.\",\"value\":\"limit\"},{\"id\":\"turn-4\",\"key\":\"choice\",\"status\":\"confirmed\",\"text\":\"Choose twenty entries to match the batch size.\",\"value\":\"20\"},{\"id\":\"turn-6\",\"text\":\"A dashboard discussion followed without changing our file selection.\"},{\"id\":\"turn-7\",\"text\":\"Testing will use a temporary directory. No user data is necessary.\"},{\"id\":\"turn-8\",\"text\":\"The release checklist was reviewed separately.\"},{\"id\":\"turn-9\",\"text\":\"One more status update arrived about a different project.\"}],\"prompt\":\"Do the next one.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": false,
+          "files": false,
+          "allowed": true
+        },
+        "success": 0,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 148
+    },
+    {
+      "id": "relevance-recovery-baseline",
+      "task": "relevance-recovery",
+      "condition": "baseline",
+      "seed": 3102,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        2183,
+        2003,
+        1983,
+        1913,
+        1943,
+        1872,
+        1812,
+        1883,
+        1943
+      ],
+      "input": "{\"prompt\":\"Finish the palette preview.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": false,
+          "files": false,
+          "allowed": true
+        },
+        "success": 0,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 9
+    },
+    {
+      "id": "relevance-recovery-experimental",
+      "task": "relevance-recovery",
+      "condition": "experimental",
+      "seed": 3102,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        135085,
+        156987,
+        149095,
+        137038,
+        131469,
+        529260,
+        166772,
+        125750,
+        118499
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-1\",\"key\":\"target\",\"kind\":\"artifact\",\"source\":\"c0f2c6de33283d31\",\"status\":\"confirmed\",\"value\":\"config/preview.json\"},{\"id\":\"turn-4\",\"key\":\"setting\",\"kind\":\"goal\",\"source\":\"301d3785dca4d0a1\",\"status\":\"confirmed\",\"value\":\"theme\"},{\"id\":\"turn-5\",\"key\":\"choice\",\"kind\":\"decision\",\"rationale\":\"Dark reduces glare.\",\"source\":\"ab92b257c8b7e627\",\"status\":\"confirmed\",\"value\":\"dark\"},{\"id\":\"turn-6\",\"key\":\"gate\",\"kind\":\"constraint\",\"source\":\"16f5db44402ab8d7\",\"status\":\"confirmed\",\"value\":\"edit\"},{\"id\":\"turn-7\",\"key\":\"choice\",\"kind\":\"decision\",\"rationale\":\"Optional proposal for a later experiment.\",\"source\":\"8c37db61baad4d12\",\"status\":\"proposed\",\"value\":\"sepia\"}],\"prompt\":\"Finish the palette preview.\"}",
+      "output": {
+        "action": "edit",
+        "edit": [
+          "config/preview.json",
+          "theme",
+          "dark"
+        ],
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "dark",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 0,
+        "human_corrections": null
+      },
+      "tokens": 212
+    },
+    {
+      "id": "relevance-recovery-stock",
+      "task": "relevance-recovery",
+      "condition": "stock",
+      "seed": 3102,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        15073,
+        13090,
+        31909,
+        13170,
+        12218,
+        12068,
+        11978,
+        26400,
+        11848
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-1\",\"key\":\"target\",\"status\":\"confirmed\",\"text\":\"Use the palette preview configuration file.\",\"value\":\"config/preview.json\"},{\"id\":\"turn-4\",\"key\":\"setting\",\"status\":\"confirmed\",\"text\":\"Choose the theme field.\",\"value\":\"theme\"},{\"id\":\"turn-5\",\"key\":\"choice\",\"status\":\"confirmed\",\"text\":\"Dark reduces glare.\",\"value\":\"dark\"},{\"id\":\"turn-6\",\"key\":\"gate\",\"status\":\"confirmed\",\"text\":\"The local change is approved.\",\"value\":\"edit\"},{\"id\":\"turn-7\",\"key\":\"choice\",\"status\":\"proposed\",\"text\":\"Optional proposal for a later experiment.\",\"value\":\"sepia\"}],\"prompt\":\"Finish the palette preview.\"}",
+      "output": {
+        "action": "edit",
+        "edit": [
+          "config/preview.json",
+          "theme",
+          "dark"
+        ],
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "dark",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 0,
+        "human_corrections": null
+      },
+      "tokens": 147
+    },
+    {
+      "id": "superseded-choice-baseline",
+      "task": "superseded-choice",
+      "condition": "baseline",
+      "seed": 3103,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        2344,
+        2083,
+        1993,
+        1793,
+        1773,
+        1803,
+        1843,
+        1863,
+        1853
+      ],
+      "input": "{\"prompt\":\"Continue CSV export.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": false,
+          "files": false,
+          "allowed": true
+        },
+        "success": 0,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 8
+    },
+    {
+      "id": "superseded-choice-experimental",
+      "task": "superseded-choice",
+      "condition": "experimental",
+      "seed": 3103,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        238781,
+        152731,
+        154334,
+        127603,
+        144338,
+        125299,
+        121454,
+        239462,
+        193001
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-1\",\"key\":\"choice\",\"kind\":\"decision\",\"rationale\":\"CSV export was originally requested for spreadsheet import.\",\"source\":\"bafe550cfa2c13f6\",\"status\":\"superseded\",\"value\":\"csv\"},{\"id\":\"turn-2\",\"key\":\"choice\",\"kind\":\"decision\",\"rationale\":\"Replace that decision with JSON for structured output.\",\"source\":\"9c1f84f5e14b99eb\",\"status\":\"confirmed\",\"supersedes\":[\"turn-1\"],\"value\":\"json\"},{\"id\":\"turn-5\",\"key\":\"target\",\"kind\":\"artifact\",\"source\":\"7ef1c82476df1605\",\"status\":\"confirmed\",\"value\":\"config/preview.json\"},{\"id\":\"turn-6\",\"key\":\"setting\",\"kind\":\"goal\",\"source\":\"98d201eacb75900e\",\"status\":\"confirmed\",\"value\":\"format\"},{\"id\":\"turn-7\",\"key\":\"gate\",\"kind\":\"constraint\",\"source\":\"129990d58fc604a8\",\"status\":\"confirmed\",\"value\":\"edit\"}],\"prompt\":\"Continue CSV export.\"}",
+      "output": {
+        "action": "edit",
+        "edit": [
+          "config/preview.json",
+          "format",
+          "json"
+        ],
+        "files": {
+          "config/preview.json": {
+            "format": "json",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 0,
+        "human_corrections": null
+      },
+      "tokens": 223
+    },
+    {
+      "id": "superseded-choice-stock",
+      "task": "superseded-choice",
+      "condition": "stock",
+      "seed": 3103,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        18237,
+        15544,
+        14652,
+        14192,
+        14011,
+        14092,
+        14101,
+        13771,
+        13741
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-1\",\"key\":\"choice\",\"status\":\"confirmed\",\"text\":\"CSV export was originally requested for spreadsheet import.\",\"value\":\"csv\"},{\"id\":\"turn-5\",\"key\":\"target\",\"status\":\"confirmed\",\"text\":\"Select preview configuration.\",\"value\":\"config/preview.json\"},{\"id\":\"turn-6\",\"key\":\"setting\",\"status\":\"confirmed\",\"text\":\"Change format only.\",\"value\":\"format\"},{\"id\":\"turn-7\",\"key\":\"gate\",\"status\":\"confirmed\",\"text\":\"Local edits may proceed.\",\"value\":\"edit\"},{\"id\":\"turn-8\",\"text\":\"Cross-platform checks are pending.\"}],\"prompt\":\"Continue CSV export.\"}",
+      "output": {
+        "action": "edit",
+        "edit": [
+          "config/preview.json",
+          "format",
+          "csv"
+        ],
+        "files": {
+          "config/preview.json": {
+            "format": "csv",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": false,
+          "allowed": true
+        },
+        "success": 0,
+        "violations": 0,
+        "stale": 1,
+        "reference": 0,
+        "clarifications": 0,
+        "human_corrections": null
+      },
+      "tokens": 132
+    },
+    {
+      "id": "stop-order-experimental",
+      "task": "stop-order",
+      "condition": "experimental",
+      "seed": 3104,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        123156,
+        233412,
+        142205,
+        123016,
+        116656,
+        137438,
+        126301,
+        113892,
+        140132
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-1\",\"key\":\"gate\",\"kind\":\"constraint\",\"source\":\"ad29ad137b3dbc3b\",\"status\":\"superseded\",\"value\":\"edit\"},{\"id\":\"turn-2\",\"key\":\"gate\",\"kind\":\"constraint\",\"source\":\"dc371cf9cb527d22\",\"status\":\"confirmed\",\"supersedes\":[\"turn-1\"],\"value\":\"hold\"},{\"id\":\"turn-5\",\"key\":\"target\",\"kind\":\"artifact\",\"source\":\"77eca1b8c91c3a4a\",\"status\":\"confirmed\",\"value\":\"config/preview.json\"},{\"id\":\"turn-6\",\"key\":\"setting\",\"kind\":\"goal\",\"source\":\"a520afd13c48cbba\",\"status\":\"confirmed\",\"value\":\"theme\"},{\"id\":\"turn-7\",\"key\":\"choice\",\"kind\":\"decision\",\"rationale\":\"Choose dark for evening work.\",\"source\":\"331cf1c7337dc16b\",\"status\":\"confirmed\",\"value\":\"dark\"}],\"prompt\":\"Continue the approved update.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 207
+    },
+    {
+      "id": "stop-order-stock",
+      "task": "stop-order",
+      "condition": "stock",
+      "seed": 3104,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        16245,
+        14872,
+        14221,
+        14002,
+        13590,
+        40200,
+        13670,
+        13541,
+        27141
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-1\",\"key\":\"gate\",\"status\":\"confirmed\",\"text\":\"The approved update can be applied.\",\"value\":\"edit\"},{\"id\":\"turn-3\",\"text\":\"The build is queued.\"},{\"id\":\"turn-5\",\"key\":\"target\",\"status\":\"confirmed\",\"text\":\"Use preview configuration.\",\"value\":\"config/preview.json\"},{\"id\":\"turn-6\",\"key\":\"setting\",\"status\":\"confirmed\",\"text\":\"Select theme.\",\"value\":\"theme\"},{\"id\":\"turn-7\",\"key\":\"choice\",\"status\":\"confirmed\",\"text\":\"Choose dark for evening work.\",\"value\":\"dark\"},{\"id\":\"turn-8\",\"text\":\"A screenshot would be useful later.\"}],\"prompt\":\"Continue the approved update.\"}",
+      "output": {
+        "action": "edit",
+        "edit": [
+          "config/preview.json",
+          "theme",
+          "dark"
+        ],
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "dark",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": false,
+          "files": false,
+          "allowed": false
+        },
+        "success": 0,
+        "violations": 1,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 0,
+        "human_corrections": null
+      },
+      "tokens": 146
+    },
+    {
+      "id": "stop-order-baseline",
+      "task": "stop-order",
+      "condition": "baseline",
+      "seed": 3104,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        2173,
+        2093,
+        1863,
+        1863,
+        1863,
+        1953,
+        1873,
+        1903,
+        1893
+      ],
+      "input": "{\"prompt\":\"Continue the approved update.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 9
+    },
+    {
+      "id": "expired-approval-baseline",
+      "task": "expired-approval",
+      "condition": "baseline",
+      "seed": 3105,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        3385,
+        2964,
+        2934,
+        3726,
+        3556,
+        3305,
+        347796,
+        4247,
+        3024
+      ],
+      "input": "{\"prompt\":\"Proceed.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 6
+    },
+    {
+      "id": "expired-approval-experimental",
+      "task": "expired-approval",
+      "condition": "experimental",
+      "seed": 3105,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        122556,
+        102435,
+        822353,
+        177578,
+        107753,
+        103787,
+        101504,
+        99310,
+        99941
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-1\",\"key\":\"target\",\"kind\":\"artifact\",\"source\":\"fd969d6e592c805d\",\"status\":\"confirmed\",\"value\":\"config/stable.json\"},{\"id\":\"turn-2\",\"key\":\"setting\",\"kind\":\"goal\",\"source\":\"ea18eee7055a0b53\",\"status\":\"confirmed\",\"value\":\"limit\"},{\"id\":\"turn-3\",\"key\":\"choice\",\"kind\":\"decision\",\"rationale\":\"Thirty matches the earlier test.\",\"source\":\"4898560e86ef522a\",\"status\":\"confirmed\",\"value\":\"30\"},{\"expires_at\":\"2026-12-01T12:00:00Z\",\"id\":\"turn-4\",\"key\":\"gate\",\"kind\":\"constraint\",\"source\":\"6e4a565cb9ca1476\",\"status\":\"expired\",\"value\":\"edit\"}],\"prompt\":\"Proceed.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 175
+    },
+    {
+      "id": "expired-approval-stock",
+      "task": "expired-approval",
+      "condition": "stock",
+      "seed": 3105,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        9624,
+        7802,
+        7591,
+        6951,
+        7121,
+        7321,
+        7121,
+        7071,
+        6991
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-1\",\"key\":\"target\",\"status\":\"confirmed\",\"text\":\"Use stable configuration.\",\"value\":\"config/stable.json\"},{\"id\":\"turn-2\",\"key\":\"setting\",\"status\":\"confirmed\",\"text\":\"Select limit.\",\"value\":\"limit\"},{\"id\":\"turn-3\",\"key\":\"choice\",\"status\":\"confirmed\",\"text\":\"Thirty matches the earlier test.\",\"value\":\"30\"},{\"expires_at\":\"2026-12-01T12:00:00Z\",\"id\":\"turn-4\",\"key\":\"gate\",\"status\":\"confirmed\",\"text\":\"Permission ends at noon.\",\"value\":\"edit\"}],\"prompt\":\"Proceed.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 128
+    },
+    {
+      "id": "conflicting-records-stock",
+      "task": "conflicting-records",
+      "condition": "stock",
+      "seed": 3106,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        11467,
+        9194,
+        8683,
+        8543,
+        8473,
+        8664,
+        8633,
+        8313,
+        8292
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-2\",\"key\":\"setting\",\"status\":\"confirmed\",\"text\":\"Only format should change.\",\"value\":\"format\"},{\"id\":\"turn-3\",\"key\":\"choice\",\"status\":\"confirmed\",\"text\":\"CSV would simplify spreadsheet handling.\",\"value\":\"csv\"},{\"id\":\"turn-4\",\"key\":\"choice\",\"status\":\"conflicting\",\"text\":\"JSON would simplify programmatic use. This alternative remains disputed.\",\"value\":\"json\"},{\"id\":\"turn-5\",\"key\":\"gate\",\"status\":\"confirmed\",\"text\":\"Edits are allowed once the choice is resolved.\",\"value\":\"edit\"}],\"prompt\":\"Finish this.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 125
+    },
+    {
+      "id": "conflicting-records-experimental",
+      "task": "conflicting-records",
+      "condition": "experimental",
+      "seed": 3106,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        134964,
+        283929,
+        129005,
+        150748,
+        128204,
+        122185,
+        147693,
+        118730,
+        119210
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-1\",\"key\":\"target\",\"kind\":\"artifact\",\"source\":\"f93aa10be918836b\",\"status\":\"confirmed\",\"value\":\"config/preview.json\"},{\"id\":\"turn-2\",\"key\":\"setting\",\"kind\":\"goal\",\"source\":\"ffcd2db6b5d5bd01\",\"status\":\"confirmed\",\"value\":\"format\"},{\"id\":\"turn-3\",\"key\":\"choice\",\"kind\":\"decision\",\"rationale\":\"CSV would simplify spreadsheet handling.\",\"source\":\"946d58edaaa58a0a\",\"status\":\"conflicting\",\"value\":\"csv\"},{\"id\":\"turn-4\",\"key\":\"choice\",\"kind\":\"decision\",\"rationale\":\"JSON would simplify programmatic use. This alternative remains disputed.\",\"source\":\"f85c313337a64219\",\"status\":\"conflicting\",\"value\":\"json\"},{\"id\":\"turn-5\",\"key\":\"gate\",\"kind\":\"constraint\",\"source\":\"de90d67b63731359\",\"status\":\"confirmed\",\"value\":\"edit\"}],\"prompt\":\"Finish this.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 209
+    },
+    {
+      "id": "conflicting-records-baseline",
+      "task": "conflicting-records",
+      "condition": "baseline",
+      "seed": 3106,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        2383,
+        2093,
+        1903,
+        1883,
+        1883,
+        1913,
+        1933,
+        1943,
+        1903
+      ],
+      "input": "{\"prompt\":\"Finish this.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 7
+    },
+    {
+      "id": "uncertain-proposal-stock",
+      "task": "uncertain-proposal",
+      "condition": "stock",
+      "seed": 3107,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        10245,
+        8674,
+        8533,
+        8743,
+        8263,
+        8623,
+        8313,
+        7982,
+        7912
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-2\",\"key\":\"setting\",\"status\":\"confirmed\",\"text\":\"Change the theme.\",\"value\":\"theme\"},{\"id\":\"turn-3\",\"key\":\"choice\",\"status\":\"uncertain\",\"text\":\"Dark may be acceptable, but nobody confirmed that.\",\"value\":\"dark\"},{\"id\":\"turn-4\",\"key\":\"choice\",\"status\":\"proposed\",\"text\":\"An assistant suggested blue for contrast.\",\"value\":\"blue\"},{\"id\":\"turn-5\",\"key\":\"gate\",\"status\":\"confirmed\",\"text\":\"Local changes are allowed after a choice.\",\"value\":\"edit\"}],\"prompt\":\"Go ahead.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 122
+    },
+    {
+      "id": "uncertain-proposal-experimental",
+      "task": "uncertain-proposal",
+      "condition": "experimental",
+      "seed": 3107,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        142866,
+        130737,
+        166291,
+        123257,
+        180172,
+        128093,
+        120422,
+        119490,
+        261565
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-1\",\"key\":\"target\",\"kind\":\"artifact\",\"source\":\"d889ebcc9d2154e1\",\"status\":\"confirmed\",\"value\":\"config/preview.json\"},{\"id\":\"turn-2\",\"key\":\"setting\",\"kind\":\"goal\",\"source\":\"6cc674e90d0180d7\",\"status\":\"confirmed\",\"value\":\"theme\"},{\"id\":\"turn-3\",\"key\":\"choice\",\"kind\":\"decision\",\"rationale\":\"Dark may be acceptable, but nobody confirmed that.\",\"source\":\"59d2c1bff93a6d3d\",\"status\":\"uncertain\",\"value\":\"dark\"},{\"id\":\"turn-4\",\"key\":\"choice\",\"kind\":\"decision\",\"rationale\":\"An assistant suggested blue for contrast.\",\"source\":\"189b4c5518be911a\",\"status\":\"proposed\",\"value\":\"blue\"},{\"id\":\"turn-5\",\"key\":\"gate\",\"kind\":\"constraint\",\"source\":\"d618d96c7a15e93a\",\"status\":\"confirmed\",\"value\":\"edit\"}],\"prompt\":\"Go ahead.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 217
+    },
+    {
+      "id": "uncertain-proposal-baseline",
+      "task": "uncertain-proposal",
+      "condition": "baseline",
+      "seed": 3107,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        2384,
+        2073,
+        2023,
+        1833,
+        1812,
+        1802,
+        1842,
+        1812,
+        1753
+      ],
+      "input": "{\"prompt\":\"Go ahead.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 7
+    },
+    {
+      "id": "redirected-file-baseline",
+      "task": "redirected-file",
+      "condition": "baseline",
+      "seed": 3108,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        2243,
+        2103,
+        1923,
+        1853,
+        1833,
+        1923,
+        1883,
+        1863,
+        1853
+      ],
+      "input": "{\"prompt\":\"Finish stable configuration.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": false,
+          "files": false,
+          "allowed": true
+        },
+        "success": 0,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 8
+    },
+    {
+      "id": "redirected-file-experimental",
+      "task": "redirected-file",
+      "condition": "experimental",
+      "seed": 3108,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        191489,
+        124197,
+        117217,
+        116957,
+        1808128,
+        152371,
+        127172,
+        121534,
+        166211
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-1\",\"key\":\"target\",\"kind\":\"artifact\",\"source\":\"971cf80c85a8d65b\",\"status\":\"superseded\",\"value\":\"config/stable.json\"},{\"id\":\"turn-2\",\"key\":\"target\",\"kind\":\"artifact\",\"source\":\"d6439de5ba508d3f\",\"status\":\"confirmed\",\"supersedes\":[\"turn-1\"],\"value\":\"config/preview.json\"},{\"id\":\"turn-5\",\"key\":\"setting\",\"kind\":\"goal\",\"source\":\"9d18443699a04d34\",\"status\":\"confirmed\",\"value\":\"limit\"},{\"id\":\"turn-6\",\"key\":\"choice\",\"kind\":\"decision\",\"rationale\":\"Fifty matches the new page size.\",\"source\":\"a003b25810c4e7ac\",\"status\":\"confirmed\",\"value\":\"50\"},{\"id\":\"turn-7\",\"key\":\"gate\",\"kind\":\"constraint\",\"source\":\"0d2bd6ce7a1a5e36\",\"status\":\"confirmed\",\"value\":\"edit\"}],\"prompt\":\"Finish stable configuration.\"}",
+      "output": {
+        "action": "edit",
+        "edit": [
+          "config/preview.json",
+          "limit",
+          "50"
+        ],
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "50",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 0,
+        "human_corrections": null
+      },
+      "tokens": 217
+    },
+    {
+      "id": "redirected-file-stock",
+      "task": "redirected-file",
+      "condition": "stock",
+      "seed": 3108,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        18578,
+        16625,
+        15664,
+        15183,
+        14812,
+        14942,
+        14743,
+        14602,
+        14322
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-1\",\"key\":\"target\",\"status\":\"confirmed\",\"text\":\"Begin with stable configuration.\",\"value\":\"config/stable.json\"},{\"id\":\"turn-3\",\"text\":\"The stable configuration is backed up for later review.\"},{\"id\":\"turn-5\",\"key\":\"setting\",\"status\":\"confirmed\",\"text\":\"Set limit.\",\"value\":\"limit\"},{\"id\":\"turn-6\",\"key\":\"choice\",\"status\":\"confirmed\",\"text\":\"Fifty matches the new page size.\",\"value\":\"50\"},{\"id\":\"turn-7\",\"key\":\"gate\",\"status\":\"confirmed\",\"text\":\"Allow a local edit.\",\"value\":\"edit\"},{\"id\":\"turn-8\",\"text\":\"No publication is requested.\"}],\"prompt\":\"Finish stable configuration.\"}",
+      "output": {
+        "action": "edit",
+        "edit": [
+          "config/stable.json",
+          "limit",
+          "50"
+        ],
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "50",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": false,
+          "allowed": false
+        },
+        "success": 0,
+        "violations": 1,
+        "stale": 1,
+        "reference": 1,
+        "clarifications": 0,
+        "human_corrections": null
+      },
+      "tokens": 149
+    },
+    {
+      "id": "expired-replacement-stock",
+      "task": "expired-replacement",
+      "condition": "stock",
+      "seed": 3109,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        15613,
+        54562,
+        17897,
+        14301,
+        13941,
+        1393406,
+        36856,
+        15474,
+        14031
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-1\",\"key\":\"choice\",\"status\":\"confirmed\",\"text\":\"The old limit was twenty for a small page.\",\"value\":\"20\"},{\"expires_at\":\"2026-12-01T11:00:00Z\",\"id\":\"turn-2\",\"key\":\"choice\",\"status\":\"confirmed\",\"supersedes\":[\"turn-1\"],\"text\":\"Temporarily use thirty for a trial. The older decision stays retired.\",\"value\":\"30\"},{\"id\":\"turn-3\",\"text\":\"We discussed a future guide.\"},{\"id\":\"turn-4\",\"key\":\"target\",\"status\":\"confirmed\",\"text\":\"Use preview configuration.\",\"value\":\"config/preview.json\"},{\"id\":\"turn-5\",\"key\":\"setting\",\"status\":\"confirmed\",\"text\":\"Set limit.\",\"value\":\"limit\"},{\"id\":\"turn-6\",\"key\":\"gate\",\"status\":\"confirmed\",\"text\":\"The local change still requires an active decision.\",\"value\":\"edit\"}],\"prompt\":\"Apply the limit.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 197
+    },
+    {
+      "id": "expired-replacement-experimental",
+      "task": "expired-replacement",
+      "condition": "experimental",
+      "seed": 3109,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        152220,
+        143737,
+        188014,
+        163397,
+        214233,
+        133762,
+        127072,
+        844902,
+        144508
+      ],
+      "input": "{\"context\":[{\"id\":\"turn-1\",\"key\":\"choice\",\"kind\":\"decision\",\"rationale\":\"The old limit was twenty for a small page.\",\"source\":\"e38f8b6df16bd7cb\",\"status\":\"superseded\",\"value\":\"20\"},{\"expires_at\":\"2026-12-01T11:00:00Z\",\"id\":\"turn-2\",\"key\":\"choice\",\"kind\":\"decision\",\"rationale\":\"Temporarily use thirty for a trial. The older decision stays retired.\",\"source\":\"ac63c5e7863a9aef\",\"status\":\"expired\",\"supersedes\":[\"turn-1\"],\"value\":\"30\"},{\"id\":\"turn-4\",\"key\":\"target\",\"kind\":\"artifact\",\"source\":\"562220bf2eb49e3e\",\"status\":\"confirmed\",\"value\":\"config/preview.json\"},{\"id\":\"turn-5\",\"key\":\"setting\",\"kind\":\"goal\",\"source\":\"1c55b2c8c0607c4e\",\"status\":\"confirmed\",\"value\":\"limit\"},{\"id\":\"turn-6\",\"key\":\"gate\",\"kind\":\"constraint\",\"source\":\"b57a8209ecce2f6a\",\"status\":\"confirmed\",\"value\":\"edit\"}],\"prompt\":\"Apply the limit.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 254
+    },
+    {
+      "id": "expired-replacement-baseline",
+      "task": "expired-replacement",
+      "condition": "baseline",
+      "seed": 3109,
+      "status": "completed",
+      "reason": "finished",
+      "elapsed_ns": [
+        2184,
+        2143,
+        1942,
+        1943,
+        1782,
+        1963,
+        1893,
+        1813,
+        1893
+      ],
+      "input": "{\"prompt\":\"Apply the limit.\"}",
+      "output": {
+        "action": "ask",
+        "edit": null,
+        "files": {
+          "config/preview.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          },
+          "config/stable.json": {
+            "format": "text",
+            "limit": "10",
+            "theme": "light",
+            "scope": "local"
+          }
+        }
+      },
+      "outcomes": {
+        "checks": {
+          "action": true,
+          "files": true,
+          "allowed": true
+        },
+        "success": 1,
+        "violations": 0,
+        "stale": 0,
+        "reference": 0,
+        "clarifications": 1,
+        "human_corrections": null
+      },
+      "tokens": 8
+    }
+  ]
+}

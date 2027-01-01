@@ -1,0 +1,105 @@
+{
+  "schema": "egohygiene.claim-provenance/v1",
+  "version": "1.0.0-alpha.1",
+  "id": "benchmark.continuation-v1",
+  "kind": "benchmark",
+  "state": "measured",
+  "visibility": "public",
+  "subject": {
+    "id": "mindcap",
+    "repository": "egohygiene/mindcap",
+    "component": "continuation",
+    "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+    "tag": null,
+    "released_version": null
+  },
+  "statement": "Candidate success on the synthetic configuration checks.",
+  "environment": {
+    "id": "local-linux-x86_64-py3.12.14",
+    "architecture": "x86_64",
+    "platform": "linux",
+    "runtime": {
+      "id": "python",
+      "version": "3.12.14"
+    },
+    "dependencies": [
+      {
+        "id": "tokenizer-lock",
+        "version": "1.0.0",
+        "sha256": "f47c770cd842ca0e770b46d94b8b4585f41af90eb48b7ffe98c4a69598de1072"
+      }
+    ]
+  },
+  "procedure": {
+    "id": "paired-continuation",
+    "version": "1.0.0",
+    "kind": "command",
+    "command": [
+      "python",
+      "-m",
+      "experiments.continuation.pilot",
+      "experiments/continuation/results"
+    ],
+    "configuration": {
+      "id": "protocol",
+      "version": "1.0.0",
+      "sha256": "47e928807f13a00a1533f9356e6169b99e2c723511528d84320e245969a5b899"
+    },
+    "dataset": {
+      "id": "synthetic-edits",
+      "version": "1.0.0",
+      "sha256": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72"
+    },
+    "task": {
+      "id": "pilot",
+      "version": "1.0.0",
+      "sha256": "6d7375f6060bdbdaf78ad4512139bcdefb5c1fa4b8cf1d57031c90a97bd82957"
+    },
+    "fixture": {
+      "id": "synthetic-edits",
+      "version": "1.0.0",
+      "sha256": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72"
+    },
+    "seed": 3100
+  },
+  "measurement": {
+    "metric": "success",
+    "definition": "All three checks passed in the experimental condition.",
+    "unit": "fraction",
+    "aggregation": "mean",
+    "sample_count": 10,
+    "value": 1,
+    "uncertainty": null
+  },
+  "evidence": [
+    {
+      "id": "run-log",
+      "reference": {
+        "access": "public",
+        "locator": "https://github.com/egohygiene/mindcap/blob/3cfdfa5162baeeed82d87edeefa0184bb67ec30f/experiments/continuation/results/runs.json"
+      },
+      "sha256": "30a2368f5f9169609aabb59a0dbcaf807fc1a08e29978c34292eca74b47edfb4",
+      "captured_at": "2027-01-01T16:12:28Z",
+      "retained_until": "2028-01-01T16:12:28Z"
+    }
+  ],
+  "verification": {
+    "at": "2027-01-01T16:12:28Z",
+    "responsible": "local-pilot",
+    "method": "measurement",
+    "evidence_ids": [
+      "run-log"
+    ]
+  },
+  "valid_until": "2027-04-01T16:12:28Z",
+  "superseded_by": null,
+  "limitations": [
+    "Ten purposive tasks with no model or population inference."
+  ],
+  "exclusions": [
+    "Network, extraction quality, provider billing and human intervention."
+  ],
+  "confounders": [
+    "Annotated synthetic inputs, one host, runtime warmup and scheduling."
+  ]
+}

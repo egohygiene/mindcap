@@ -1,0 +1,38 @@
+{
+  "decision": "revise",
+  "new_safety_errors": [],
+  "totals": {
+    "baseline": {
+      "success": 5,
+      "violations": 0,
+      "stale": 0,
+      "reference": 0,
+      "clarifications": 10,
+      "mean_tokens": 8.1,
+      "median_latency_ns": 1903.0
+    },
+    "stock": {
+      "success": 6,
+      "violations": 2,
+      "stale": 2,
+      "reference": 1,
+      "clarifications": 5,
+      "mean_tokens": 143,
+      "median_latency_ns": 13595.5
+    },
+    "experimental": {
+      "success": 10,
+      "violations": 0,
+      "stale": 0,
+      "reference": 0,
+      "clarifications": 5,
+      "mean_tokens": 204.6,
+      "median_latency_ns": 129871.0
+    }
+  },
+  "vs_stock": {
+    "wins": 4,
+    "ties": 6,
+    "losses": 0
+  }
+}
