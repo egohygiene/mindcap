@@ -17,6 +17,12 @@ from mindcap.contracts.commands import (
     SyncCommand,
     VerifyCommand,
 )
+from mindcap.contracts.continuation import (
+    BootstrapCommand,
+    BootstrapReceipt,
+    CheckBootstrapCommand,
+    ContinuationState,
+)
 from mindcap.contracts.events import (
     ItemCompleted,
     ItemProgress,
@@ -55,6 +61,8 @@ from mindcap.contracts.results import (
 
 __all__ = [  # noqa: RUF022  (grouped by category for readability)
     # Commands
+    "BootstrapCommand",
+    "CheckBootstrapCommand",
     "CaptureCommand",
     "ImportCommand",
     "SyncCommand",
@@ -67,6 +75,8 @@ __all__ = [  # noqa: RUF022  (grouped by category for readability)
     "PrepareBookmarksCommand",
     "BookmarkBatchesCommand",
     # Results
+    "BootstrapReceipt",
+    "ContinuationState",
     "CaptureResult",
     "ImportResult",
     "SyncResult",

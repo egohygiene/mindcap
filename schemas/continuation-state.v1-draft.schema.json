@@ -1,0 +1,203 @@
+{
+  "$defs": {
+    "Fact": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "key": {
+          "pattern": "^[a-z][a-z0-9-]{0,63}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "goal",
+            "success",
+            "constraint",
+            "exclusion",
+            "decision",
+            "current",
+            "completed",
+            "question",
+            "risk",
+            "artifact",
+            "next"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "confirmed",
+            "proposed",
+            "uncertain",
+            "conflicting",
+            "open",
+            "withheld"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Reference"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires At"
+        },
+        "supersedes": {
+          "default": [],
+          "items": {
+            "pattern": "^[a-z][a-z0-9-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Supersedes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "key",
+        "kind",
+        "status",
+        "value",
+        "evidence"
+      ],
+      "title": "Fact",
+      "type": "object"
+    },
+    "Reference": {
+      "additionalProperties": false,
+      "properties": {
+        "member": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Member",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "turn": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Turn"
+        }
+      },
+      "required": [
+        "member",
+        "sha256"
+      ],
+      "title": "Reference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "mindcap.continuation-state/v1-draft",
+      "title": "Schema",
+      "type": "string"
+    },
+    "archive_id": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "title": "Archive Id",
+      "type": "string"
+    },
+    "archive_revision": {
+      "minimum": 1,
+      "title": "Archive Revision",
+      "type": "integer"
+    },
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "purpose": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "title": "Purpose",
+      "type": "string"
+    },
+    "scope": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "title": "Scope",
+      "type": "string"
+    },
+    "facts": {
+      "items": {
+        "$ref": "#/$defs/Fact"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Facts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "archive_id",
+    "archive_revision",
+    "as_of",
+    "purpose",
+    "scope",
+    "facts"
+  ],
+  "title": "ContinuationState",
+  "type": "object"
+}

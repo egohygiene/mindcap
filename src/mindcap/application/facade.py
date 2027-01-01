@@ -46,6 +46,11 @@ from mindcap.contracts.commands import (
     SyncCommand,
     VerifyCommand,
 )
+from mindcap.contracts.continuation import (
+    BootstrapCommand,
+    BootstrapReceipt,
+    CheckBootstrapCommand,
+)
 from mindcap.contracts.events import (
     OperationCompleted,
     OperationFailed,
@@ -157,6 +162,14 @@ class MindcapApplication:
             )
         )
         return result
+
+    def continuation(
+        self, command: BootstrapCommand | CheckBootstrapCommand
+    ) -> BootstrapReceipt:
+        """Build or verify a private archive handoff without acquiring sources."""
+        from mindcap.application.continuation import continuation
+
+        return continuation(command)
 
     def prepare_bookmarks(
         self, command: PrepareBookmarksCommand
