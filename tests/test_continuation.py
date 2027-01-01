@@ -367,3 +367,16 @@ def test_empty_provenance_and_lost_package_asset_fail(tmp_path):
     path.write_bytes(package(files))
     with pytest.raises(VerificationError, match="MISSING_REFERENCE"):
         verify(path)
+
+
+def test_withheld_member_and_turn_names_stay_out_of_both_views(tmp_path):
+    data = state()
+    content = b"Private example in the original only."
+    name = f"files/{SECRET}.txt"
+    data["facts"][-1]["evidence"] = {"member": name, "sha256": digest(content)}
+    build(tmp_path, data=data, files={**members(), name: content})
+    with ZipFile(tmp_path / "new.zip") as archive:
+        assert archive.read(name) == content
+        for view in [COMPACT, FULL, BRIDGE]:
+            assert SECRET.encode() not in archive.read(view)
+            assert content not in archive.read(view)

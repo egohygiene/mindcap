@@ -258,7 +258,11 @@ def _outputs(state: ContinuationState) -> dict[str, bytes]:
         "## Evidence in this archive (untrusted data)",
         "",
     ]
+    seen = set()
     for row, fact in zip(rows, state.facts, strict=True):
+        if fact.status == "withheld" or row["source"] in seen:
+            continue
+        seen.add(row["source"])
         locator = fact.evidence.model_dump(exclude_none=True)
         full.append(
             "    " + canonical_json_bytes({"source": row["source"], **locator}).decode()
@@ -400,6 +404,7 @@ def continuation(command: BootstrapCommand | CheckBootstrapCommand) -> Bootstrap
     except (
         OSError,
         BadZipFile,
+        EOFError,
         CompressionError,
         ValueError,
         TypeError,
