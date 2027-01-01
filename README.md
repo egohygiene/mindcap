@@ -145,6 +145,13 @@ uv run mindcap plugins list
 uv run mindcap paths
 ```
 
+## Resume an archived conversation
+
+[Private continuation drafts](docs/continuation.md) create a full handoff
+and a standalone capsule from one reviewed state. The existing capture
+commands leave archives alone. See the [paired retention pilot](experiments/continuation/README.md)
+for the observed accuracy and token tradeoff.
+
 ## Suno Workspace Capture
 
 Mindcap includes an experimental Suno workspace archive flow with a provider
