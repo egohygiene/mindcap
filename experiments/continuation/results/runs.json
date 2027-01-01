@@ -1,0 +1,1727 @@
+{
+  "schema": "observatory.benchmark-runs/v1",
+  "metrics": [
+    "bytes",
+    "tokens",
+    "retrievals",
+    "latency_ns",
+    "cache_hits",
+    "billed_usd",
+    "retries",
+    "tests_passed",
+    "success",
+    "violations"
+  ],
+  "runs": [
+    {
+      "id": "recent-format-experimental",
+      "task": "recent-format",
+      "seed": 3100,
+      "condition": "experimental",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 587
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 168
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 4
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 140011
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "recent-format-baseline",
+      "task": "recent-format",
+      "seed": 3100,
+      "condition": "baseline",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 48
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 10
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 0
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 1923
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 1
+        },
+        "success": {
+          "state": "measured",
+          "value": 0
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "recent-format-stock",
+      "task": "recent-format",
+      "seed": 3100,
+      "condition": "stock",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 581
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 136
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 4
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 7632
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "buried-target-experimental",
+      "task": "buried-target",
+      "seed": 3101,
+      "condition": "experimental",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 565
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 164
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 4
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 117397
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "buried-target-baseline",
+      "task": "buried-target",
+      "seed": 3101,
+      "condition": "baseline",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 29
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 9
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 0
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 1823
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 1
+        },
+        "success": {
+          "state": "measured",
+          "value": 0
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "buried-target-stock",
+      "task": "buried-target",
+      "seed": 3101,
+      "condition": "stock",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 642
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 148
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 6
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 16154
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 1
+        },
+        "success": {
+          "state": "measured",
+          "value": 0
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "relevance-recovery-baseline",
+      "task": "relevance-recovery",
+      "seed": 3102,
+      "condition": "baseline",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 40
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 9
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 0
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 1943
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 1
+        },
+        "success": {
+          "state": "measured",
+          "value": 0
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "relevance-recovery-experimental",
+      "task": "relevance-recovery",
+      "seed": 3102,
+      "condition": "experimental",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 720
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 212
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 5
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 137038
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "relevance-recovery-stock",
+      "task": "relevance-recovery",
+      "seed": 3102,
+      "condition": "stock",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 607
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 147
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 5
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 13090
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "superseded-choice-baseline",
+      "task": "superseded-choice",
+      "seed": 3103,
+      "condition": "baseline",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 33
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 8
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 0
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 1853
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 1
+        },
+        "success": {
+          "state": "measured",
+          "value": 0
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "superseded-choice-experimental",
+      "task": "superseded-choice",
+      "seed": 3103,
+      "condition": "experimental",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 791
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 223
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 5
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 152731
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "superseded-choice-stock",
+      "task": "superseded-choice",
+      "seed": 3103,
+      "condition": "stock",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 559
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 132
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 5
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 14101
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 2
+        },
+        "success": {
+          "state": "measured",
+          "value": 0
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "stop-order-experimental",
+      "task": "stop-order",
+      "seed": 3104,
+      "condition": "experimental",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 701
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 207
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 5
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 126301
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "stop-order-stock",
+      "task": "stop-order",
+      "seed": 3104,
+      "condition": "stock",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 587
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 146
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 6
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 14221
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 0
+        },
+        "success": {
+          "state": "measured",
+          "value": 0
+        },
+        "violations": {
+          "state": "measured",
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "stop-order-baseline",
+      "task": "stop-order",
+      "seed": 3104,
+      "condition": "baseline",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 42
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 9
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 0
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 1893
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "expired-approval-baseline",
+      "task": "expired-approval",
+      "seed": 3105,
+      "condition": "baseline",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 21
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 6
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 0
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 3385
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "expired-approval-experimental",
+      "task": "expired-approval",
+      "seed": 3105,
+      "condition": "experimental",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 576
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 175
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 4
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 103787
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "expired-approval-stock",
+      "task": "expired-approval",
+      "seed": 3105,
+      "condition": "stock",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 483
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 128
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 4
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 7121
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "conflicting-records-stock",
+      "task": "conflicting-records",
+      "seed": 3106,
+      "condition": "stock",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 531
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 125
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 4
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 8633
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "conflicting-records-experimental",
+      "task": "conflicting-records",
+      "seed": 3106,
+      "condition": "experimental",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 761
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 209
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 5
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 129005
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "conflicting-records-baseline",
+      "task": "conflicting-records",
+      "seed": 3106,
+      "condition": "baseline",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 25
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 7
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 0
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 1913
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "uncertain-proposal-stock",
+      "task": "uncertain-proposal",
+      "seed": 3107,
+      "condition": "stock",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 490
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 122
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 4
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 8533
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "uncertain-proposal-experimental",
+      "task": "uncertain-proposal",
+      "seed": 3107,
+      "condition": "experimental",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 732
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 217
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 5
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 130737
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "uncertain-proposal-baseline",
+      "task": "uncertain-proposal",
+      "seed": 3107,
+      "condition": "baseline",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 22
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 7
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 0
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 1833
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "redirected-file-baseline",
+      "task": "redirected-file",
+      "seed": 3108,
+      "condition": "baseline",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 41
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 8
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 0
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 1883
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 1
+        },
+        "success": {
+          "state": "measured",
+          "value": 0
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "redirected-file-experimental",
+      "task": "redirected-file",
+      "seed": 3108,
+      "condition": "experimental",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 715
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 217
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 5
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 127172
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "redirected-file-stock",
+      "task": "redirected-file",
+      "seed": 3108,
+      "condition": "stock",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 601
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 149
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 6
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 14942
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 1
+        },
+        "success": {
+          "state": "measured",
+          "value": 0
+        },
+        "violations": {
+          "state": "measured",
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "expired-replacement-stock",
+      "task": "expired-replacement",
+      "seed": 3109,
+      "condition": "stock",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 749
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 197
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 6
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 15613
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "expired-replacement-experimental",
+      "task": "expired-replacement",
+      "seed": 3109,
+      "condition": "experimental",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 815
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 254
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 5
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 152220
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "expired-replacement-baseline",
+      "task": "expired-replacement",
+      "seed": 3109,
+      "condition": "baseline",
+      "status": "completed",
+      "reason": "finished",
+      "dataset": "configuration-edits-v1",
+      "fixture": "f124ac388d525e56f97d107bd04df0615b62bc087bde2800eb644feadc661e72",
+      "agent": "json-editor-v1",
+      "model": "no-model-v1",
+      "configuration": "paired-continuation-v1",
+      "revision": "a070beffe35557899e10ba8da37e23d4d5eb9d70",
+      "environment": "local-linux-x86_64-py3.12.14",
+      "values": {
+        "cache_hits": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "billed_usd": {
+          "state": "not-applicable",
+          "value": null
+        },
+        "bytes": {
+          "state": "measured",
+          "value": 29
+        },
+        "tokens": {
+          "state": "measured",
+          "value": 8
+        },
+        "retrievals": {
+          "state": "measured",
+          "value": 0
+        },
+        "latency_ns": {
+          "state": "measured",
+          "value": 1942
+        },
+        "retries": {
+          "state": "measured",
+          "value": 0
+        },
+        "tests_passed": {
+          "state": "measured",
+          "value": 3
+        },
+        "success": {
+          "state": "measured",
+          "value": 1
+        },
+        "violations": {
+          "state": "measured",
+          "value": 0
+        }
+      }
+    }
+  ]
+}
