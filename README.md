@@ -4,9 +4,9 @@ Mindcap is an extensible Python CLI for capturing source material, preserving a
 verified archive, and preparing canonical inputs for knowledge extraction and
 the Ego Hygiene Mind Garden.
 
-Mindcap currently ships ChatGPT, Suno, DistroKid, SoundCloud, and Chrome
-bookmarks source plugins. The architecture is designed for future webpage,
-PDF, image, repository, document, and media plugins.
+Mindcap ships ChatGPT, Suno, DistroKid, SoundCloud, Chrome bookmarks and
+[GitHub work history](docs/source-bundle-handoff.md#github-work-history) source plugins. The architecture is designed for future webpage,
+PDF, image, document, and media plugins.
 
 > [!WARNING]
 > The private ChatGPT browser strategy is experimental. ChatGPT does not expose

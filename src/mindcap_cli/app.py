@@ -531,6 +531,31 @@ def capture(
         float,
         typer.Option("--wait-seconds", min=1.0, max=120.0),
     ] = 10.0,
+    producer_revision: Annotated[
+        str | None,
+        typer.Option(
+            "--producer-revision", help="Reviewed Mindcap commit for a source handoff."
+        ),
+    ] = None,
+    previous_bundle: Annotated[
+        Path | None,
+        typer.Option(
+            "--previous-bundle", help="Verified parent archive directory for GitHub."
+        ),
+    ] = None,
+    github_pages: Annotated[
+        int,
+        typer.Option(
+            "--github-pages", min=1, max=5, help="Maximum pages per GitHub surface."
+        ),
+    ] = 1,
+    github_private: Annotated[
+        bool,
+        typer.Option(
+            "--github-private",
+            help="Explicit private capture with MINDCAP_GITHUB_TOKEN.",
+        ),
+    ] = False,
     conversation_id: Annotated[
         str | None,
         typer.Option(
@@ -665,6 +690,10 @@ def capture(
         output,
         wait_seconds,
         {
+            "producer_revision": producer_revision,
+            "previous_bundle": previous_bundle,
+            "github_pages": github_pages,
+            "github_private": github_private,
             "audio_format": audio_format,
             "include_video": include_video,
             "request_wav": request_wav,
